@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex">
+<title>Flour Mill Management — demo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <span class="appicon" aria-hidden="true">M</span>
+    <span class="t">Flour Mill Management System — Demo Flour Mills, Gujrat</span>
+    <span class="caps" aria-hidden="true"><i>—</i><i>▢</i><i class="x">✕</i></span>
+  </div>
+  <div class="body">
+    <nav class="side" aria-label="Sections">
+      <div class="mill"><b>Demo Flour Mills</b><span>Wheat · Flour · Semolina · Bran</span></div>
+      <button data-go="dash" class="on">Dashboard <kbd>F1</kbd></button>
+      <button data-go="purchase">Wheat purchase <kbd>F2</kbd></button>
+      <button data-go="production">Production <kbd>F3</kbd></button>
+      <button data-go="sale">Sale bill <kbd>F4</kbd></button>
+      <button data-go="stock">Stock <kbd>F5</kbd></button>
+      <button data-go="ledger">Party ledger <kbd>F6</kbd></button>
+      <div class="foot">Windows desktop software · rebuilt for the web as a demo</div>
+    </nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div class="status" id="status">Ready</div>
+</div>
+<div id="modal" class="modal" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIM Counter</title>
+<meta name="theme-color" content="#f4f6fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SIM Counter">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb; --card:rgba(255,255,255,.78); --card-solid:#fff; --line:rgba(20,30,60,.08);
+  --ink:#0d1330; --muted:#6b7394; --soft:#eef1f8;
+  --a1:#4f46e5; --a2:#06b6d4; --a3:#a855f7; --ok:#10b981; --bad:#ef4444;
+  --grad:linear-gradient(135deg,var(--a1),var(--a2));
+  --r:20px; --shadow:0 10px 30px -12px rgba(40,50,120,.18);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg); color:var(--ink); min-height:100vh;
+  background-image:
+    radial-gradient(600px 300px at 100% -5%,rgba(6,182,212,.16),transparent 70%),
+    radial-gradient(500px 300px at -10% 10%,rgba(79,70,229,.14),transparent 70%),
+    radial-gradient(500px 400px at 50% 110%,rgba(168,85,247,.10),transparent 70%);
+  background-attachment:fixed;
+}
+body::before{ /* faint grid for the futuristic feel */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(79,70,229,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(79,70,229,.05) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:linear-gradient(to bottom,#000,transparent 60%);
+}
+.app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 100px)}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:700;box-shadow:0 6px 18px -6px var(--a1)}
+.brand h1{font-size:18px;margin:0;letter-spacing:-.02em}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.chip{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:99px;backdrop-filter:blur(10px)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-bottom:14px}
+.card h2{font-size:14px;margin:0 0 12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.hero{background:linear-gradient(135deg,#4f46e5 0%,#6366f1 45%,#06b6d4 100%);color:#fff;border:none;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:220px;height:220px;right:-60px;top:-80px;border-radius:50%;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 30px rgba(255,255,255,.05),0 0 0 60px rgba(255,255,255,.04)}
+.hero .lbl{font-size:13px;opacity:.85}
+.hero .big{font-size:38px;font-weight:700;letter-spacing:-.03em;margin:4px 0 12px}
+.hero .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hero .mini{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:8px 10px}
+.hero .mini b{display:block;font-size:16px}
+.hero .mini span{font-size:11px;opacity:.85}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card-solid);border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center}
+.stat .n{font-size:24px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .t{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.2}
+
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--grad);min-height:3px;opacity:.85}
+.bar.today i{opacity:1;box-shadow:0 0 14px rgba(6,182,212,.6)}
+.bar span{font-size:10px;color:var(--muted)}
+
+.list .it{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);gap:10px}
+.list .it:last-child{border-bottom:none}
+.it .l b{display:block;font-size:14px}
+.it .l small{color:var(--muted);font-size:12px}
+.it .r{text-align:right;font-weight:700;white-space:nowrap}
+.it .r small{display:block;color:var(--ok);font-weight:500;font-size:11px}
+.empty{color:var(--muted);text-align:center;padding:16px 0;font-size:14px}
+
+/* products */
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.prod{position:relative;background:var(--card-solid);border:1.5px solid var(--line);border-radius:18px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:.15s}
+.prod:active{transform:scale(.97)}
+.prod .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);font-size:17px;margin-bottom:8px}
+.prod b{display:block;font-size:14px}
+.prod span{color:var(--muted);font-size:13px}
+.prod .q{position:absolute;top:10px;right:10px;min-width:26px;height:26px;border-radius:99px;background:var(--grad);color:#fff;font-size:13px;font-weight:700;display:none;place-items:center;padding:0 7px}
+.prod.on{border-color:var(--a1);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+.prod.on .q{display:grid}
+
+.line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.line .nm{flex:1}
+.line .nm b{display:block;font-size:14px}
+.line .nm small{color:var(--muted)}
+.step{display:flex;align-items:center;background:var(--soft);border-radius:12px}
+.step button{width:34px;height:34px;border:none;background:none;font-size:18px;color:var(--a1);cursor:pointer;font-weight:700}
+.step span{min-width:22px;text-align:center;font-weight:700}
+
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card-solid);color:var(--ink);outline:none}
+input:focus{border-color:var(--a1);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick button{border:1px solid var(--line);background:var(--card-solid);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+
+.tot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.tot div{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}
+.tot .disc{color:var(--bad)}
+.tot .final{font-size:22px;font-weight:700;padding-top:8px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:16px;padding:15px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 10px 24px -10px var(--a1);margin-top:14px}
+.btn:disabled{opacity:.4;box-shadow:none}
+.btn.ghost{background:var(--card-solid);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.wa{background:linear-gradient(135deg,#10b981,#06b6d4)}
+.btn.red{background:none;color:var(--bad);border:1.5px solid rgba(239,68,68,.3);box-shadow:none}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns .btn{margin-top:10px}
+
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:none;background:none;padding:9px;border-radius:10px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--card-solid);color:var(--a1);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+/* receipt */
+.receipt{background:#fff;border-radius:18px;padding:20px 18px;border:1px solid var(--line);font-size:14px;position:relative}
+.receipt::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:18px 18px 0 0;background:var(--grad)}
+.receipt h3{text-align:center;margin:6px 0 2px;font-size:18px}
+.receipt .meta{text-align:center;color:var(--muted);font-size:12px;margin-bottom:12px}
+.receipt .rl{display:flex;justify-content:space-between;padding:5px 0}
+.receipt hr{border:none;border-top:1px dashed #cdd3e6;margin:8px 0}
+.receipt .thanks{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+
+.cost-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cost-row label{margin:0 0 4px}
+.cost-row input{padding:10px;font-size:15px}
+.cost-row .nm{font-weight:600;font-size:14px;padding-bottom:12px}
+.cost-row .pf{grid-column:1/-1;font-size:12px;color:var(--ok);margin-top:-2px}
+
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:5;
+  width:calc(100% - 32px);max-width:528px;display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 14px 34px -12px rgba(40,50,120,.28)}
+nav button{border:none;background:none;font:inherit;font-size:11px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:16px;cursor:pointer}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--a1);background:rgba(79,70,229,.08)}
+nav button.add{color:#fff;background:var(--grad);box-shadow:0 8px 18px -8px var(--a1)}
+
+.view{display:none;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:9;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.del{border:none;background:none;color:var(--bad);font-size:18px;cursor:pointer;padding:4px 6px}
+
+@media print{
+  body{background:#fff}
+  body::before,nav,header,.noprint,.view:not(#v-receipt){display:none!important}
+  #v-receipt{display:block!important}
+  .receipt{border:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">S</div>
+      <div><h1 id="shopName">SIM Counter</h1><small id="todayLbl"></small></div>
+    </div>
+    <span class="chip" id="clock"></span>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="view on" id="v-home">
+    <div class="card hero">
+      <div class="lbl">Today's sales</div>
+      <div class="big" id="hTotal">Rs 0</div>
+      <div class="row">
+        <div class="mini"><b id="hProfit">0</b><span>Profit</span></div>
+        <div class="mini"><b id="hDisc">0</b><span>Discount</span></div>
+        <div class="mini"><b id="hBills">0</b><span>Bills</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Today's count</h2>
+      <div class="grid" id="hCounts"></div>
+    </div>
+    <div class="card">
+      <h2>Last 7 days</h2>
+      <div class="bars" id="hBars"></div>
+    </div>
+    <div class="card">
+      <h2>Recent bills</h2>
+      <div class="list" id="hRecent"></div>
+    </div>
+  </section>
+
+  <!-- NEW BILL -->
+  <section class="view" id="v-new">
+    <div class="card">
+      <h2>Tap to add</h2>
+      <div class="prods" id="prods"></div>
+    </div>
+    <div class="card">
+      <h2>Bill</h2>
+      <div id="lines"></div>
+      <div class="two">
+        <div><label>Customer name</label><input id="cName" placeholder="Name"></div>
+        <div><label>Customer phone</label><input id="cPhone" inputmode="tel" placeholder="03xx xxxxxxx"></div>
+      </div>
+      <label>Discount (Rs)</label>
+      <input id="disc" inputmode="numeric" type="number" min="0" placeholder="0">
+      <div class="quick" id="quickDisc"></div>
+      <div class="tot">
+        <div><span>Subtotal</span><span id="sub">Rs 0</span></div>
+        <div class="disc"><span>Discount</span><span id="discShow">- Rs 0</span></div>
+        <div class="final"><span>Total</span><span id="total">Rs 0</span></div>
+      </div>
+      <button class="btn" id="saveBtn" disabled>Save bill &amp; make receipt</button>
+      <button class="btn ghost" id="clearBtn">Clear</button>
+    </div>
+  </section>
+
+  <!-- RECEIPT -->
+  <section class="view" id="v-receipt">
+    <div class="receipt" id="receipt"></div>
+    <div class="noprint">
+      <div class="btns">
+        <button class="btn wa" id="waBtn">WhatsApp</button>
+        <button class="btn ghost" id="printBtn">Print</button>
+      </div>
+      <button class="btn" id="againBtn">New bill</button>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section class="view" id="v-report">
+    <div class="seg" id="repSeg">
+      <button data-m="day" class="on">Daily</button>
+      <button data-m="month">Monthly</button>
+    </div>
+    <div class="card">
+      <input type="date" id="repDate">
+      <input type="month" id="repMonth" style="display:none">
+      <div class="tot" style="border:none;margin-top:6px">
+        <div><span>Sales (after discount)</span><b id="rTotal">Rs 0</b></div>
+        <div><span>Cost</span><span id="rCost">Rs 0</span></div>
+        <div class="disc"><span>Discount given</span><span id="rDisc">Rs 0</span></div>
+        <div class="final"><span>Profit</span><span id="rProfit" style="color:var(--ok)">Rs 0</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Item counts</h2>
+      <div class="list" id="rItems"></div>
+    </div>
+    <div class="card">
+      <h2>Bills</h2>
+      <div class="list" id="rBills"></div>
+    </div>
+    <button class="btn wa" id="repShare">Send report on WhatsApp</button>
+  </section>
+
+  <!-- SETTINGS / COSTING -->
+  <section class="view" id="v-set">
+    <div class="card">
+      <h2>Shop</h2>
+      <label style="margin-top:0">Shop name (shows on receipt)</label>
+      <input id="sName">
+      <label>Shop phone (shows on receipt)</label>
+      <input id="sPhone" inputmode="tel">
+    </div>
+    <div class="card">
+      <h2>Costing — price &amp; your cost</h2>
+      <div id="costRows"></div>
+      <button class="btn" id="saveSet">Save</button>
+    </div>
+    <div class="card">
+      <h2>Backup</h2>
+      <p style="color:var(--muted);font-size:13px;margin:0">Your data is saved on this phone only. Download a backup now and then so you never lose it.</p>
+      <div class="btns">
+        <button class="btn ghost" id="expBtn">Download backup</button>
+        <button class="btn ghost" id="impBtn">Restore backup</button>
+      </div>
+      <input type="file" id="impFile" accept=".json,application/json" style="display:none">
+    </div>
+  </section>
+</div>
+
+<nav id="nav">
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</button>
+  <button data-v="new" class="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New bill</button>
+  <button data-v="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Report</button>
+  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Costing</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script src="demo-seed.js"></script>
+<script>
+const KEY = 'simcounter.v1';
+const DEFAULT_ITEMS = [
+  {id:'sim',     name:'SIM Sale',          icon:'📱', price:400,  cost:0},
+  {id:'replace', name:'SIM Replace',       icon:'🔄', price:600,  cost:0},
+  {id:'ep',      name:'Easypaisa Account', icon:'💳', price:150,  cost:0},
+  {id:'sp',      name:'Small Package',     icon:'📶', price:150,  cost:0},
+  {id:'mp',      name:'Medium Package',    icon:'📡', price:400,  cost:0},
+  {id:'lp',      name:'Large Package',     icon:'🚀', price:1400, cost:0},
+];
+
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if(d && Array.isArray(d.bills)) return d;
+  }catch(e){}
+  return {shop:{name:'SIM Counter', phone:''}, items:DEFAULT_ITEMS.map(i=>({...i})), bills:[], nextNo:1};
+}
+let db = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){ toast('Could not save on this phone'); } }
+
+const $ = s => document.querySelector(s);
+const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-PK');
+const pad = n => String(n).padStart(2,'0');
+const dayKey = t => { const d=new Date(t); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+const monKey = t => dayKey(t).slice(0,7);
+const fmtTime = t => new Date(t).toLocaleTimeString('en-PK',{hour:'numeric',minute:'2-digit'});
+const fmtDate = t => new Date(t).toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric'});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
+
+/* ---------- navigation ---------- */
+function show(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on', x.id==='v-'+v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.v===v && v!=='new'));
+  if(v==='home') renderHome();
+  if(v==='new') renderNew();
+  if(v==='report') renderReport();
+  if(v==='set') renderSettings();
+  window.scrollTo(0,0);
+}
+$('#nav').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) show(b.dataset.v); });
+
+/* ---------- totals helper ---------- */
+function summarise(bills){
+  const s={total:0, disc:0, cost:0, count:bills.length, items:{}};
+  db.items.forEach(i=> s.items[i.id]={name:i.name, icon:i.icon, qty:0, amount:0});
+  bills.forEach(b=>{
+    s.total+=b.total; s.disc+=b.discount; s.cost+=b.cost;
+    b.lines.forEach(l=>{
+      if(!s.items[l.id]) s.items[l.id]={name:l.name, icon:'•', qty:0, amount:0};
+      s.items[l.id].qty+=l.qty; s.items[l.id].amount+=l.qty*l.price;
+    });
+  });
+  s.profit = s.total - s.cost;
+  return s;
+}
+
+/* ---------- dashboard ---------- */
+function renderHome(){
+  const today = dayKey(Date.now());
+  const tb = db.bills.filter(b=>dayKey(b.ts)===today);
+  const s = summarise(tb);
+  $('#hTotal').textContent = rs(s.total);
+  $('#hProfit').textContent = rs(s.profit);
+  $('#hDisc').textContent = rs(s.disc);
+  $('#hBills').textContent = s.count;
+  $('#hCounts').innerHTML = db.items.map(i=>`<div class="stat"><div class="n">${s.items[i.id].qty}</div><div class="t">${esc(i.name)}</div></div>`).join('');
+
+  const days=[]; for(let k=6;k>=0;k--){ const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-k); days.push(d); }
+  const vals = days.map(d=> db.bills.filter(b=>dayKey(b.ts)===dayKey(d)).reduce((a,b)=>a+b.total,0));
+  const max = Math.max(1,...vals);
+  $('#hBars').innerHTML = days.map((d,i)=>`<div class="bar ${i===6?'today':''}" title="${rs(vals[i])}"><i style="height:${Math.max(2,vals[i]/max*90)}%"></i><span>${d.toLocaleDateString('en-PK',{weekday:'short'})}</span></div>`).join('');
+
+  const rec = db.bills.slice(-5).reverse();
+  $('#hRecent').innerHTML = rec.length ? rec.map(billRow).join('') : `<div class="empty">No bills yet. Tap <b>New bill</b> to start.</div>`;
+}
+function billRow(b, withDel){
+  const what = b.lines.map(l=>(l.qty>1?l.qty+'× ':'')+l.name).join(', ');
+  return `<div class="it" data-id="${b.id}"><div class="l"><b>#${b.no} · ${esc(b.customer||'Walk-in')}</b><small>${esc(what)} · ${fmtTime(b.ts)}</small></div>
+    <div class="r">${rs(b.total)}${b.discount?`<small style="color:var(--bad)">−${rs(b.discount)}</small>`:''}</div>${withDel?`<button class="del" data-del="${b.id}" aria-label="Delete bill">✕</button>`:''}</div>`;
+}
+document.addEventListener('click', e=>{
+  const row = e.target.closest('.it[data-id]');
+  if(e.target.closest('[data-del]')){
+    const id=e.target.closest('[data-del]').dataset.del, b=db.bills.find(x=>x.id===id);
+    if(b && confirm(`Delete bill #${b.no} (${rs(b.total)})?`)){ db.bills=db.bills.filter(x=>x.id!==id); save(); renderReport(); toast('Bill deleted'); }
+    return;
+  }
+  if(row){ const b=db.bills.find(x=>x.id===row.dataset.id); if(b){ current=b; renderReceipt(b); show('receipt'); } }
+});
+
+/* ---------- new bill ---------- */
+let cart = {}; // id -> qty
+function renderNew(){
+  $('#prods').innerHTML = db.items.map(i=>`<button class="prod ${cart[i.id]?'on':''}" data-id="${i.id}"><span class="q">${cart[i.id]||''}</span><div class="ic">${i.icon}</div><b>${esc(i.name)}</b><span>${rs(i.price)}</span></button>`).join('');
+  const ids = Object.keys(cart).filter(k=>cart[k]>0);
+  $('#lines').innerHTML = ids.length ? ids.map(id=>{
+    const i=db.items.find(x=>x.id===id);
+    return `<div class="line"><div class="nm"><b>${esc(i.name)}</b><small>${rs(i.price)} each</small></div>
+      <div class="step"><button data-m="${id}">−</button><span>${cart[id]}</span><button data-p="${id}">+</button></div>
+      <b style="min-width:72px;text-align:right">${rs(i.price*cart[id])}</b></div>`;
+  }).join('') : `<div class="empty">Tap an item above to add it.</div>`;
+  calc();
+}
+function calc(){
+  const sub = Object.keys(cart).reduce((a,id)=>{ const i=db.items.find(x=>x.id===id); return a+(i?i.price*cart[id]:0); },0);
+  let d = Math.max(0, Math.floor(+$('#disc').value||0));
+  if(d>sub){ d=sub; }
+  $('#sub').textContent = rs(sub);
+  $('#discShow').textContent = '- '+rs(d);
+  $('#total').textContent = rs(sub-d);
+  $('#saveBtn').disabled = sub<=0 && !Object.values(cart).some(q=>q>0);
+  $('#quickDisc').innerHTML = [50,100,150,200].filter(v=>v<=sub).map(v=>`<button data-qd="${v}">${v}</button>`).join('') + (sub?`<button data-qd="0">No discount</button>`:'');
+  return {sub, d};
+}
+$('#prods').addEventListener('click', e=>{ const b=e.target.closest('.prod'); if(!b) return; cart[b.dataset.id]=(cart[b.dataset.id]||0)+1; renderNew(); });
+$('#lines').addEventListener('click', e=>{
+  const p=e.target.dataset.p, m=e.target.dataset.m;
+  if(p) cart[p]++; if(m){ cart[m]--; if(cart[m]<=0) delete cart[m]; }
+  if(p||m) renderNew();
+});
+$('#quickDisc').addEventListener('click', e=>{ const v=e.target.dataset.qd; if(v!==undefined){ $('#disc').value = v==='0'?'':v; calc(); } });
+$('#disc').addEventListener('input', calc);
+function clearBill(){ cart={}; $('#disc').value=''; $('#cName').value=''; $('#cPhone').value=''; renderNew(); }
+$('#clearBtn').addEventListener('click', clearBill);
+
+let current=null;
+$('#saveBtn').addEventListener('click', ()=>{
+  const {sub,d} = calc();
+  const lines = Object.keys(cart).filter(id=>cart[id]>0).map(id=>{ const i=db.items.find(x=>x.id===id); return {id, name:i.name, qty:cart[id], price:i.price, cost:i.cost}; });
+  if(!lines.length) return;
+  if(+$('#disc').value > sub) toast('Discount was more than the bill — set to '+rs(d));
+  const bill = {
+    id: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    no: db.nextNo++, ts: Date.now(),
+    customer: $('#cName').value.trim(), phone: $('#cPhone').value.trim(),
+    lines, subtotal: sub, discount: d, total: sub-d,
+    cost: lines.reduce((a,l)=>a+l.cost*l.qty,0)
+  };
+  db.bills.push(bill); save();
+  current = bill; clearBill(); renderReceipt(bill); show('receipt'); toast('Bill saved');
+});
+
+/* ---------- receipt ---------- */
+function renderReceipt(b){
+  $('#receipt').innerHTML = `
+    <h3>${esc(db.shop.name)}</h3>
+    <div class="meta">${db.shop.phone?esc(db.shop.phone)+' · ':''}Bill #${b.no}<br>${fmtDate(b.ts)} · ${fmtTime(b.ts)}</div>
+    ${b.customer||b.phone?`<div class="rl"><span>Customer</span><span>${esc(b.customer)} ${esc(b.phone)}</span></div><hr>`:''}
+    ${b.lines.map(l=>`<div class="rl"><span>${l.qty} × ${esc(l.name)}</span><span>${rs(l.qty*l.price)}</span></div>`).join('')}
+    <hr>
+    <div class="rl"><span>Subtotal</span><span>${rs(b.subtotal)}</span></div>
+    ${b.discount?`<div class="rl" style="color:var(--bad)"><span>Discount</span><span>− ${rs(b.discount)}</span></div>`:''}
+    <div class="rl" style="font-size:18px;font-weight:700"><span>Total</span><span>${rs(b.total)}</span></div>
+    <div class="thanks">Thank you for your visit!</div>`;
+}
+function receiptText(b){
+  let t = `*${db.shop.name}*\nBill #${b.no} · ${fmtDate(b.ts)} ${fmtTime(b.ts)}\n\n`;
+  b.lines.forEach(l=> t+=`${l.qty} x ${l.name} — ${rs(l.qty*l.price)}\n`);
+  t += `\nSubtotal: ${rs(b.subtotal)}\n`;
+  if(b.discount) t += `Discount: -${rs(b.discount)}\n`;
+  t += `*Total: ${rs(b.total)}*\n\nThank you!`;
+  return t;
+}
+function waNumber(p){ let n=String(p||'').replace(/\D/g,''); if(n.startsWith('0')) n='92'+n.slice(1); return n; }
+function openWA(text, phone){ window.open('https://wa.me/'+waNumber(phone)+'?text='+encodeURIComponent(text), '_blank'); }
+$('#waBtn').addEventListener('click', ()=> current && openWA(receiptText(current), current.phone));
+$('#printBtn').addEventListener('click', ()=> window.print());
+$('#againBtn').addEventListener('click', ()=> show('new'));
+
+/* ---------- report ---------- */
+let repMode='day';
+$('#repDate').value = dayKey(Date.now());
+$('#repMonth').value = monKey(Date.now());
+$('#repSeg').addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return; repMode=b.dataset.m;
+  document.querySelectorAll('#repSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#repDate').style.display = repMode==='day'?'':'none';
+  $('#repMonth').style.display = repMode==='month'?'':'none';
+  renderReport();
+});
+$('#repDate').addEventListener('change', renderReport);
+$('#repMonth').addEventListener('change', renderReport);
+function repBills(){
+  return repMode==='day' ? db.bills.filter(b=>dayKey(b.ts)===$('#repDate').value)
+                         : db.bills.filter(b=>monKey(b.ts)===$('#repMonth').value);
+}
+function renderReport(){
+  const bills=repBills(), s=summarise(bills);
+  $('#rTotal').textContent=rs(s.total); $('#rCost').textContent=rs(s.cost);
+  $('#rDisc').textContent=rs(s.disc); $('#rProfit').textContent=rs(s.profit);
+  $('#rItems').innerHTML = Object.values(s.items).map(i=>`<div class="it"><div class="l"><b>${i.icon} ${esc(i.name)}</b></div><div class="r">${i.qty} <small style="color:var(--muted)">${rs(i.amount)}</small></div></div>`).join('');
+  $('#rBills').innerHTML = bills.length ? bills.slice().reverse().map(b=>billRow(b,true)).join('') : `<div class="empty">No bills for this ${repMode==='day'?'day':'month'}.</div>`;
+}
+$('#repShare').addEventListener('click', ()=>{
+  const bills=repBills(), s=summarise(bills);
+  const when = repMode==='day' ? fmtDate($('#repDate').value+'T12:00') : new Date($('#repMonth').value+'-15').toLocaleDateString('en-PK',{month:'long',year:'numeric'});
+  let t=`*${db.shop.name} — ${repMode==='day'?'Daily':'Monthly'} report*\n${when}\n\n`;
+  Object.values(s.items).forEach(i=> t+=`${i.name}: ${i.qty}\n`);
+  t+=`\nBills: ${s.count}\nSales: ${rs(s.total)}\nDiscount given: ${rs(s.disc)}\nCost: ${rs(s.cost)}\n*Profit: ${rs(s.profit)}*`;
+  openWA(t,'');
+});
+
+/* ---------- settings / costing ---------- */
+function renderSettings(){
+  $('#sName').value=db.shop.name; $('#sPhone').value=db.shop.phone;
+  $('#costRows').innerHTML = db.items.map(i=>`<div class="cost-row" data-id="${i.id}">
+      <div class="nm">${i.icon} ${esc(i.name)}</div>
+      <div><label>Sale price</label><input type="number" inputmode="numeric" min="0" data-f="price" value="${i.price}"></div>
+      <div><label>Your cost</label><input type="number" inputmode="numeric" min="0" data-f="cost" value="${i.cost}"></div>
+      <div class="pf">Profit each: ${rs(i.price-i.cost)}</div></div>`).join('');
+}
+$('#costRows').addEventListener('input', e=>{
+  const row=e.target.closest('.cost-row'); if(!row) return;
+  const p=+row.querySelector('[data-f=price]').value||0, c=+row.querySelector('[data-f=cost]').value||0;
+  row.querySelector('.pf').textContent='Profit each: '+rs(p-c);
+});
+$('#saveSet').addEventListener('click', ()=>{
+  db.shop.name = $('#sName').value.trim()||'SIM Counter';
+  db.shop.phone = $('#sPhone').value.trim();
+  document.querySelectorAll('.cost-row').forEach(r=>{
+    const i=db.items.find(x=>x.id===r.dataset.id);
+    i.price=Math.max(0,+r.querySelector('[data-f=price]').value||0);
+    i.cost=Math.max(0,+r.querySelector('[data-f=cost]').value||0);
+  });
+  save(); setHeader(); toast('Saved');
+});
+$('#expBtn').addEventListener('click', ()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));
+  a.download='sim-counter-backup-'+dayKey(Date.now())+'.json'; a.click();
+});
+$('#impBtn').addEventListener('click', ()=> $('#impFile').click());
+$('#impFile').addEventListener('change', async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!Array.isArray(d.bills)||!Array.isArray(d.items)) throw 0;
+    if(confirm(`Restore backup with ${d.bills.length} bills? This replaces what is on this phone now.`)){ db=d; save(); setHeader(); renderSettings(); toast('Backup restored'); }
+  }catch(_){ toast('That file is not a valid backup'); }
+  e.target.value='';
+});
+
+/* ---------- header ---------- */
+function setHeader(){
+  $('#shopName').textContent=db.shop.name;
+  $('#todayLbl').textContent=new Date().toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'short'});
+}
+function tick(){ $('#clock').textContent=new Date().toLocaleTimeString('en-PK',{hour:'numeric',minute:'2-digit'}); }
+setHeader(); tick(); setInterval(tick, 20000);
+renderHome();
+
+/* portfolio demo: no service worker */
+</script>
+</body>
+</html>

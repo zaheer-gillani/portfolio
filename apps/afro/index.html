@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grocery till &amp; stock system — live demo</title>
+<style>
+:root{
+  --page:#f4f9ff; --card:#ffffff; --soft:#eef5fd; --line:#d8e6f5; --line2:#eaf1f9;
+  --text:#12283d; --mid:#5c7691; --faint:#94accb;
+  /* one blue family, light to deep */
+  --leaf:#1668b8; --leaf2:#2b8bdc; --leafsoft:#e6f2fd;
+  --sun:#4aa8e8; --sunsoft:#eaf4fd; --flame:#0e4f8f; --red:#d64545; --redsoft:#fdeeee;
+  --sh1:0 1px 2px rgba(20,50,90,.06);
+  --sh2:0 4px 14px rgba(20,50,90,.08);
+  --sh3:0 16px 40px rgba(20,50,90,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;
+  background:var(--page);color:var(--text);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+
+/* ---------- header ---------- */
+.hero{background:linear-gradient(120deg,#0e4f8f 0%,#1e7ac9 45%,#5cb8f0 100%);
+  padding:46px 32px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;
+  background:radial-gradient(700px 300px at 90% -20%,rgba(255,255,255,.3),transparent 60%)}
+.hero .in{max-width:1120px;margin:0 auto;position:relative;z-index:2;color:#fff}
+.tagline{color:#eaf4ff;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;font-size:11.5px}
+.hero h1{font-size:34px;margin:8px 0 10px;letter-spacing:-.7px;color:#fff}
+.hero p{color:#eef6ff;max-width:690px;font-size:15.8px}
+.who{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.who span{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);
+  padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:600}
+.stripe{height:7px;background:linear-gradient(90deg,#0e4f8f 0 33%,#2b8bdc 33% 66%,#7cc9f5 66% 100%)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:26px 32px 60px}
+.note{background:var(--sunsoft);border:1px solid #cfe4f7;border-left:5px solid var(--sun);
+  border-radius:12px;padding:14px 16px;font-size:13.8px;color:#14476f;margin:22px 0}
+h2{font-size:22px;margin:38px 0 12px;letter-spacing:-.3px}
+h2 small{font-weight:400;color:var(--mid);font-size:13.5px;margin-left:8px}
+
+/* ---------- the app (now light) ---------- */
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:var(--sh3)}
+.appbar{display:flex;align-items:center;gap:12px;padding:13px 18px;
+  background:linear-gradient(90deg,#0e4f8f,#1e7ac9);color:#fff}
+.appbar b{font-size:15px} .appbar .till{margin-left:auto;font-size:12.5px;opacity:.9}
+.tabs{display:flex;background:var(--soft);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{padding:14px 20px;font-size:14px;color:var(--mid);font-weight:600;
+  border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--leaf);border-bottom-color:var(--leaf2);background:var(--card)}
+.tabs button em{font-style:normal;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;
+  padding:1px 7px;border-radius:20px;margin-left:6px}
+.pane{display:none;padding:22px} .pane.on{display:block}
+
+/* till */
+.till{display:grid;grid-template-columns:1fr 350px;gap:18px}
+@media(max-width:900px){.till{grid-template-columns:1fr}}
+
+/* ---------- phones ---------- */
+@media(max-width:640px){
+  .hero{padding:30px 18px} .hero h1{font-size:25px} .hero p{font-size:14.5px}
+  .wrap{padding:18px 14px 44px}
+  h2{font-size:19px;margin:28px 0 10px} h2 small{display:block;margin:4px 0 0}
+  .app{border-radius:14px}
+  .pane{padding:14px}
+  .tabs button{padding:12px 14px;font-size:13.5px}
+  .scanrow input{font-size:17px;padding:13px 13px}
+  .btn{padding:0 16px}
+  .quick{max-height:none}
+  .quick button{flex:1 1 46%;min-height:46px;text-align:left}   /* thumb-sized */
+  .qty button{width:34px;height:34px}                            /* easier to tap */
+  .basket{border-width:1px}
+  .items{max-height:none}
+  .kpis{grid-template-columns:1fr 1fr;gap:9px}
+  .kpi{padding:12px} .kpi b{font-size:22px}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:540px}
+  .bars{height:140px;padding:12px 10px} .bar b{display:none}
+  .price{padding:22px} .price .amt{font-size:42px}
+  .bonus{padding:20px} .cta{padding:22px}
+  .cta a{display:block;margin:8px 0}
+  .receipt{font-size:11.4px}
+}
+.scan{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.scan label{display:block;font-size:11.5px;color:var(--mid);text-transform:uppercase;
+  letter-spacing:1.1px;margin-bottom:8px;font-weight:700}
+.scanrow{display:flex;gap:9px}
+.scanrow input{flex:1;background:#fff;border:2px solid var(--leaf2);border-radius:11px;
+  padding:14px 16px;font-size:19px;font-family:ui-monospace,Menlo,monospace;outline:none;letter-spacing:1px}
+.scanrow input:focus{box-shadow:0 0 0 4px rgba(43,139,220,.18)}
+.btn{background:var(--leaf2);color:#fff;border-radius:11px;padding:0 22px;font-weight:700;box-shadow:var(--sh1)}
+.btn:hover{background:var(--leaf)}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:9px}
+.btn.grey{background:#fff;border:1px solid var(--line);color:var(--mid)}
+.btn.gold{background:var(--sun);color:#0b3a63}
+.hint{font-size:12.6px;color:var(--mid);margin-top:10px}
+.finder{margin-top:12px}
+.finder input{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;outline:none;font-size:13.5px}
+.finder input:focus{border-color:var(--leaf2)}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;max-height:150px;overflow-y:auto}
+.quick button{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;
+  font-size:12.6px;box-shadow:var(--sh1)}
+.quick button:hover{border-color:var(--leaf2);color:var(--leaf)}
+.quick button b{display:block;font-size:11px;color:var(--leaf);font-weight:700}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:11px 10px;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--mid);border-bottom:2px solid var(--line);font-weight:700}
+td{padding:11px 10px;border-bottom:1px solid var(--line2)}
+tbody tr:hover{background:var(--soft)}
+tr.low td{background:var(--redsoft)}
+.r{text-align:right}
+
+.basket{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;
+  display:flex;flex-direction:column}
+.basket h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mid);
+  margin-bottom:12px;font-weight:800}
+.items{flex:1;min-height:170px;max-height:290px;overflow-y:auto}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.item .n{font-size:13.8px;font-weight:600}
+.item small{display:block;color:var(--mid);font-size:11.8px;margin-top:2px}
+.qty{display:flex;align-items:center;gap:6px;margin-top:5px}
+.qty button{width:24px;height:24px;border-radius:7px;background:var(--soft);border:1px solid var(--line);
+  font-weight:800;color:var(--mid);line-height:1}
+.qty button:hover{border-color:var(--leaf2);color:var(--leaf)}
+.qty b{min-width:22px;text-align:center;font-size:13.5px}
+.item .money{font-weight:700;font-size:14px} .item .x{color:var(--red);font-size:17px;line-height:1;margin-top:4px}
+.tot{border-top:2px solid var(--line);margin-top:12px;padding-top:13px}
+.tot .row{display:flex;justify-content:space-between;padding:3px 0;font-size:14px;color:var(--mid)}
+.tot .big{font-size:30px;font-weight:800;color:var(--leaf);letter-spacing:-1px}
+.pays{display:flex;gap:7px;margin-top:12px}
+.pays button{flex:1}
+.cashbox{margin-top:10px;display:none;background:var(--sunsoft);border:1px solid #cfe4f7;
+  border-radius:10px;padding:11px}
+.cashbox.on{display:block}
+.cashbox input{width:100%;border:1px solid #cfe4f7;border-radius:8px;padding:9px 11px;
+  font-size:16px;outline:none;font-family:ui-monospace,Menlo,monospace}
+.change{margin-top:8px;font-size:14px;font-weight:700;color:#14476f}
+.empty{color:var(--faint);text-align:center;padding:34px 10px;font-size:13.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--sh1)}
+.kpi b{display:block;font-size:27px;letter-spacing:-.7px}
+.kpi span{font-size:10.8px;text-transform:uppercase;letter-spacing:1px;color:var(--mid);font-weight:700}
+.kpi.g{border-top:4px solid var(--leaf2)} .kpi.g b{color:var(--leaf)}
+.kpi.gold{border-top:4px solid var(--sun)} .kpi.gold b{color:#1668b8}
+.kpi.r{border-top:4px solid var(--red)} .kpi.r b{color:var(--red)}
+.kpi i{font-style:normal;font-size:11.5px;color:var(--mid);display:block;margin-top:3px}
+
+.bars{display:flex;align-items:flex-end;gap:8px;height:180px;padding:16px;background:var(--soft);
+  border:1px solid var(--line);border-radius:14px}
+.bar{flex:1;background:linear-gradient(180deg,var(--leaf2),var(--leaf));border-radius:6px 6px 0 0;
+  position:relative;min-height:4px;transition:.3s}
+.bar:hover{filter:brightness(1.12)}
+.bar.today{background:linear-gradient(180deg,#7cc9f5,#4aa8e8)}
+.bar span{position:absolute;bottom:-21px;left:0;right:0;text-align:center;font-size:10.5px;color:var(--mid)}
+.bar b{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:10.5px;font-weight:700}
+.chartwrap{padding-bottom:26px}
+
+.pill{font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:800}
+.pill.ok{background:var(--leafsoft);color:var(--leaf)} .pill.low{background:var(--redsoft);color:var(--red)}
+.receipt{font-family:ui-monospace,Menlo,monospace;font-size:12.6px;background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:16px;white-space:pre-wrap;
+  color:#33443b;box-shadow:var(--sh2)}
+
+/* ---------- proposal ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;
+  box-shadow:var(--sh1);border-top:4px solid var(--leaf2)}
+.card:nth-child(2){border-top-color:var(--sun)}
+.card:nth-child(3){border-top-color:var(--flame)}
+.card:nth-child(4){border-top-color:var(--leaf)}
+.card h4{font-size:15.5px;margin-bottom:6px} .card p{font-size:13.8px;color:var(--mid)}
+.card .tick{color:var(--leaf2);font-weight:800;margin-right:6px}
+ul.plain{list-style:none;font-size:14.8px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:8px 18px;box-shadow:var(--sh1)}
+ul.plain li{padding:9px 0;border-bottom:1px solid var(--line2)}
+ul.plain li:last-child{border:0}
+ul.plain li:before{content:"✓";color:var(--leaf2);font-weight:800;margin-right:10px}
+
+.price{background:linear-gradient(135deg,#1668b8,#0e4f8f);border-radius:18px;padding:30px;
+  color:#fff;margin-top:16px;box-shadow:0 16px 40px rgba(22,104,184,.26)}
+.price .top{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.price .amt{font-size:52px;font-weight:800;letter-spacing:-2px;line-height:1}
+.price .neg{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);
+  padding:5px 13px;border-radius:20px;font-size:12.8px;font-weight:700;margin-bottom:8px}
+.price p{color:#e4f1fd;margin-top:10px;font-size:14.6px;max-width:650px}
+.price .inc{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px}
+.price .inc div{background:rgba(255,255,255,.13);border-radius:10px;padding:10px 13px;font-size:13.6px}
+
+.bonus{background:var(--sunsoft);border:2px dashed var(--sun);border-radius:18px;padding:26px;margin-top:18px}
+.bonus .flag{display:inline-block;background:var(--flame);color:#fff;font-weight:800;font-size:11.5px;
+  letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+.bonus h3{font-size:21px;margin:12px 0 6px;color:#14476f}
+.bonus > p{color:#3d6285;font-size:14.6px;max-width:650px}
+.bonus .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:16px}
+.bonus .b{background:#fff;border:1px solid #cfe4f7;border-radius:12px;padding:15px}
+.bonus .b b{display:block;color:#1668b8;margin-bottom:4px;font-size:14.6px}
+.bonus .b span{font-size:13.4px;color:var(--mid)}
+.bonus .b i{font-style:normal;float:right;color:var(--leaf2);font-weight:800;font-size:12.5px}
+
+.cta{background:linear-gradient(135deg,#2b8bdc,#1668b8 60%,#5cb8f0);border-radius:18px;
+  padding:30px;margin-top:34px;text-align:center;color:#fff}
+.cta h3{font-size:23px;margin-bottom:8px}
+.cta p{color:#f2fff7;max-width:580px;margin:0 auto 18px;font-size:14.8px}
+.cta a{display:inline-block;background:#fff;color:#0e4f8f;font-weight:800;
+  padding:13px 26px;border-radius:11px;text-decoration:none;margin:5px;box-shadow:var(--sh2)}
+.cta a.alt{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);color:#fff}
+footer{text-align:center;color:var(--mid);font-size:12.8px;margin-top:26px;line-height:1.9}
+</style></head><body>
+
+
+<div class="wrap">
+  <div class="note">
+    <b>Try it:</b> tap a product to "scan" it, or type a barcode and press Enter. Search by name
+    if you don't know the code. A real barcode scanner types the number and presses Enter by
+    itself — so the counter works exactly like this, with no typing at all.
+  </div>
+
+  <noscript><div class="note" style="background:#fdeeee;border-color:#f0b8b8;
+    border-left-color:#d64545;color:#8c2b2b">
+    <b>The demo needs JavaScript to run.</b> You are viewing this inside an app that blocks it.
+    Tap the ⋯ menu and choose <b>Open in Safari</b> or <b>Open in Chrome</b> and everything will work.
+  </div></noscript>
+  <div id="jsWarn" class="note" style="background:#fdeeee;border-color:#f0b8b8;
+    border-left-color:#d64545;color:#8c2b2b;display:none">
+    <b>The demo is not running.</b> Open this page in Safari or Chrome (⋯ menu → Open in browser)
+    and the till will work.
+  </div>
+  <div class="app">
+    <div class="appbar">
+      <b>Corner Grocery</b>
+      <span style="opacity:.75;font-size:12.5px">Demo shop</span>
+      <span class="till">Till 1 · <span id="clock"></span></span>
+    </div>
+    <div class="tabs">
+      <button class="on" data-t="till">🛒 Till</button>
+      <button data-t="stock">📦 Stock <em id="lowBadge" style="display:none">0</em></button>
+      <button data-t="day">📅 Today</button>
+      <button data-t="month">📈 Month &amp; Profit</button>
+    </div>
+
+    <!-- TILL -->
+    <div class="pane on" id="till">
+      <div class="till">
+        <div>
+          <div class="scan">
+            <label>Scan barcode</label>
+            <div class="scanrow">
+              <input id="code" placeholder="5012345678900" autocomplete="off">
+              <button class="btn" id="add">Add</button>
+            </div>
+            <div class="finder">
+              <input id="search" placeholder="…or search by name — e.g. fufu, gel, plantain" autocomplete="off">
+            </div>
+            <div class="quick" id="quick"></div>
+            <div class="hint" id="hint">Tap any product above to add it to the sale.</div>
+          </div>
+          <div style="margin-top:16px" id="lastSale"></div>
+        </div>
+
+        <div class="basket">
+          <h3>Current sale</h3>
+          <div class="items" id="items"><div class="empty">Nothing scanned yet</div></div>
+          <div class="tot">
+            <div class="row"><span>Items</span><span id="count">0</span></div>
+            <div class="row"><span>Total</span><span class="big" id="total">£0.00</span></div>
+            <div class="pays">
+              <button class="btn" id="payCard">💳 Card</button>
+              <button class="btn gold" id="payCash">💷 Cash</button>
+              <button class="btn grey sm" id="clear">Clear</button>
+            </div>
+            <div class="cashbox" id="cashbox">
+              <label style="font-size:11.5px;color:#14476f;font-weight:700">Cash received</label>
+              <input id="cashIn" type="number" step="0.01" placeholder="0.00">
+              <div class="change" id="change">Change due: £0.00</div>
+              <button class="btn gold sm" id="cashDone" style="width:100%;margin-top:9px">Complete sale</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STOCK -->
+    <div class="pane" id="stock">
+      <div class="kpis">
+        <div class="kpi"><b id="skuCount">0</b><span>Products</span></div>
+        <div class="kpi gold"><b id="stockValue">£0</b><span>Stock at cost</span></div>
+        <div class="kpi g"><b id="retailValue">£0</b><span>Stock at retail</span></div>
+        <div class="kpi r"><b id="lowCount">0</b><span>Need reordering</span></div>
+      </div>
+      <div class="tablewrap"><table><thead><tr>
+        <th>Product</th><th>Barcode</th><th class="r">Cost</th><th class="r">Sell</th>
+        <th class="r">Margin</th><th class="r">In stock</th><th class="r">Status</th></tr></thead>
+        <tbody id="stockRows"></tbody></table></div>
+      <div class="hint" style="margin-top:12px">Stock drops the moment a sale is taken. Anything at
+        or below its reorder level turns red and shows on the Stock tab, so you know what to buy
+        before you run out.</div>
+    </div>
+
+    <!-- DAY -->
+    <div class="pane" id="day">
+      <div class="kpis">
+        <div class="kpi g"><b id="dSales">£0</b><span>Today's takings</span><i id="dVs"></i></div>
+        <div class="kpi"><b id="dCount">0</b><span>Sales</span></div>
+        <div class="kpi gold"><b id="dProfit">£0</b><span>Today's profit</span></div>
+        <div class="kpi"><b id="dAvg">£0</b><span>Average basket</span></div>
+      </div>
+      <h2 style="margin-top:8px;font-size:16px">Sales today</h2>
+      <div class="tablewrap"><table><thead><tr><th>Time</th><th>Items</th><th>Paid</th><th class="r">Total</th><th class="r">Profit</th></tr></thead>
+        <tbody id="dayRows"></tbody></table></div>
+    </div>
+
+    <!-- MONTH -->
+    <div class="pane" id="month">
+      <div class="kpis">
+        <div class="kpi g"><b id="mSales">£0</b><span>This month</span></div>
+        <div class="kpi gold"><b id="mProfit">£0</b><span>Profit</span></div>
+        <div class="kpi"><b id="mMargin">0%</b><span>Margin</span></div>
+        <div class="kpi"><b id="mBest">—</b><span>Best earner</span></div>
+      </div>
+      <h2 style="font-size:16px">Last 14 days <small>gold bar is today</small></h2>
+      <div class="chartwrap"><div class="bars" id="bars"></div></div>
+      <h2 style="font-size:16px">What actually makes you money</h2>
+      <div class="tablewrap"><table><thead><tr><th>Product</th><th class="r">Sold</th><th class="r">Takings</th><th class="r">Profit</th><th class="r">Share</th></tr></thead>
+        <tbody id="topRows"></tbody></table></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const P=[
+ {c:"5012345000011",n:"Pre-stretched braid hair",     cat:"Hair",  cost:2.20, sell:4.50, qty:48, re:12},
+ {c:"5012345000028",n:"Sofn'free styling gel 450ml",  cat:"Hair",  cost:2.60, sell:5.25, qty:31, re:10},
+ {c:"5012345000035",n:"Olive oil relaxer kit",        cat:"Hair",  cost:4.10, sell:7.99, qty:9,  re:10},
+ {c:"5012345000042",n:"Dark & Lovely conditioner",    cat:"Hair",  cost:2.95, sell:5.75, qty:22, re:8},
+ {c:"5012345000059",n:"Fufu mix 680g",                cat:"Food",  cost:1.85, sell:3.49, qty:64, re:20},
+ {c:"5012345000066",n:"Tom Brown 500g",               cat:"Food",  cost:2.10, sell:3.99, qty:27, re:12},
+ {c:"5012345000073",n:"Palm oil 1L",                  cat:"Food",  cost:3.40, sell:6.25, qty:18, re:10},
+ {c:"5012345000080",n:"Garri (white) 1.5kg",          cat:"Food",  cost:2.75, sell:4.99, qty:41, re:15},
+ {c:"5012345000097",n:"Milo 400g",                    cat:"Food",  cost:3.10, sell:5.49, qty:7,  re:10},
+ {c:"5012345000103",n:"Plantain (each)",              cat:"Fresh", cost:0.35, sell:0.80, qty:96, re:30},
+ {c:"5012345000110",n:"Yam tuber (medium)",           cat:"Fresh", cost:3.20, sell:6.00, qty:14, re:8},
+ {c:"5012345000127",n:"Saltfish 500g",                cat:"Food",  cost:6.50, sell:11.50,qty:11, re:6},
+ {c:"5012345000134",n:"Maggi cubes (pack)",           cat:"Food",  cost:0.90, sell:1.85, qty:73, re:24},
+ {c:"5012345000141",n:"Tropical juice 1L",            cat:"Drink", cost:1.15, sell:2.40, qty:52, re:18},
+];
+const money=n=>"£"+n.toFixed(2);
+let basket=[], sales=[];
+
+(function seed(){
+  const now=new Date();
+  const randomSale=at=>{
+    const lines=[],k=1+Math.floor(Math.random()*3);
+    for(let j=0;j<k;j++){const p=P[Math.floor(Math.random()*P.length)];
+      lines.push({...p,q:1+Math.floor(Math.random()*2)});}
+    return {at, lines, pay: Math.random()<.55?"Cash":"Card"};
+  };
+  // the last 13 days
+  for(let d=13; d>=1; d--){
+    const day=new Date(now); day.setDate(now.getDate()-d);
+    const n=6+Math.floor(Math.random()*7)+(day.getDay()===6?5:0);
+    for(let i=0;i<n;i++) sales.push(randomSale(day));
+  }
+  // today, spread from opening (08:00) up to the current time
+  const open=8, hourNow=Math.max(now.getHours(), open+1);
+  const n=Math.max(4, Math.round((hourNow-open)*1.6));
+  for(let i=0;i<n;i++){
+    const at=new Date(now);
+    at.setHours(open+Math.floor((hourNow-open)*i/n), Math.floor(Math.random()*60), 0, 0);
+    sales.push(randomSale(at));
+  }
+  sales.sort((a,b)=>a.at-b.at);
+})();
+const tot=s=>s.lines.reduce((a,l)=>a+l.sell*l.q,0);
+const prof=s=>s.lines.reduce((a,l)=>a+(l.sell-l.cost)*l.q,0);
+const sameDay=(a,b)=>a.toDateString()===b.toDateString();
+const basketTotal=()=>basket.reduce((a,l)=>a+l.sell*l.q,0);
+
+setInterval(()=>{document.getElementById("clock").textContent=
+  new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});},1000);
+
+// ---- product buttons + search ----
+function drawQuick(filter=""){
+  const f=filter.trim().toLowerCase();
+  const list=P.filter(p=>!f||p.n.toLowerCase().includes(f)||p.cat.toLowerCase().includes(f));
+  document.getElementById("quick").innerHTML = list.length
+    ? list.map(p=>`<button data-c="${p.c}">${p.n.length>22?p.n.slice(0,21)+"…":p.n}<b>${money(p.sell)}</b></button>`).join("")
+    : '<div class="hint">Nothing matches that</div>';
+  document.querySelectorAll("#quick button").forEach(b=>b.onclick=()=>scan(b.dataset.c));
+}
+document.getElementById("search").addEventListener("input",e=>drawQuick(e.target.value));
+
+function scan(code){
+  const p=P.find(x=>x.c===code.trim());
+  const inp=document.getElementById("code"), hint=document.getElementById("hint");
+  if(!p){ inp.style.borderColor="#d64545"; inp.value="";
+          hint.textContent="Barcode not recognised — try the search box below.";
+          setTimeout(()=>{inp.style.borderColor="";hint.textContent="Tap any product above to add it to the sale.";},1600); return; }
+  if(p.qty<=0){ hint.textContent=p.n+" is out of stock."; return; }
+  const line=basket.find(l=>l.c===p.c);
+  if(line) line.q++; else basket.push({...p,q:1});
+  inp.value=""; inp.focus(); hint.textContent="Added "+p.n;
+  drawBasket();
+}
+document.getElementById("add").onclick=()=>scan(document.getElementById("code").value);
+document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")scan(e.target.value);});
+document.getElementById("clear").onclick=()=>{basket=[];closeCash();drawBasket();};
+
+function drawBasket(){
+  const box=document.getElementById("items");
+  box.innerHTML = basket.length ? basket.map((l,i)=>`<div class="item">
+      <div><div class="n">${l.n}</div><small>${money(l.sell)} each</small>
+        <div class="qty"><button data-m="${i}">−</button><b>${l.q}</b><button data-p="${i}">+</button></div></div>
+      <div style="text-align:right"><div class="money">${money(l.sell*l.q)}</div>
+        <button class="x" data-x="${i}">×</button></div></div>`).join("")
+    : '<div class="empty">Nothing scanned yet</div>';
+  box.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{basket.splice(+b.dataset.x,1);drawBasket();});
+  box.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{basket[+b.dataset.p].q++;drawBasket();});
+  box.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const i=+b.dataset.m;
+    if(--basket[i].q<=0) basket.splice(i,1); drawBasket();});
+  document.getElementById("count").textContent=basket.reduce((a,l)=>a+l.q,0);
+  document.getElementById("total").textContent=money(basketTotal());
+  if(document.getElementById("cashbox").classList.contains("on")) calcChange();
+}
+
+// ---- payment ----
+function closeCash(){document.getElementById("cashbox").classList.remove("on");
+  document.getElementById("cashIn").value="";}
+function calcChange(){
+  const given=parseFloat(document.getElementById("cashIn").value||0);
+  const due=given-basketTotal();
+  document.getElementById("change").textContent = given
+    ? (due>=0 ? "Change due: "+money(due) : "Short by "+money(-due)) : "Change due: £0.00";
+}
+document.getElementById("cashIn").addEventListener("input",calcChange);
+document.getElementById("payCash").onclick=()=>{ if(!basket.length)return;
+  document.getElementById("cashbox").classList.add("on"); document.getElementById("cashIn").focus(); };
+document.getElementById("cashDone").onclick=()=>complete("Cash");
+document.getElementById("payCard").onclick=()=>complete("Card");
+
+function complete(pay){
+  if(!basket.length) return;
+  basket.forEach(l=>{const p=P.find(x=>x.c===l.c); p.qty=Math.max(0,p.qty-l.q);});
+  const sale={at:new Date(), lines:basket.map(l=>({...l})), pay};
+  sales.push(sale);
+  const given=parseFloat(document.getElementById("cashIn").value||0);
+  const change=pay==="Cash"&&given?given-tot(sale):0;
+  document.getElementById("lastSale").innerHTML=`<div class="receipt">     CORNER GROCERY (DEMO)
+   12 High Street, England
+          ${sale.at.toLocaleString('en-GB')}
+----------------------------------------
+${sale.lines.map(l=>`${l.n.slice(0,20).padEnd(22)}${String(l.q).padStart(2)} x${money(l.sell).padStart(6)}${money(l.sell*l.q).padStart(8)}`).join("\n")}
+----------------------------------------
+TOTAL${money(tot(sale)).padStart(35)}
+Paid by ${pay}${change>0?`\nCash given${money(given).padStart(30)}\nChange${money(change).padStart(34)}`:""}
+
+        Thank you — please come again</div>`;
+  basket=[]; closeCash(); drawBasket(); drawAll();
+}
+
+// ---- stock ----
+function drawStock(){
+  document.getElementById("stockRows").innerHTML=P.map(p=>{
+    const low=p.qty<=p.re, m=Math.round((p.sell-p.cost)/p.sell*100);
+    return `<tr class="${low?'low':''}">
+      <td><b>${p.n}</b><br><small style="color:var(--mid)">${p.cat}</small></td>
+      <td style="font-family:ui-monospace;font-size:12px;color:var(--mid)">${p.c}</td>
+      <td class="r">${money(p.cost)}</td><td class="r">${money(p.sell)}</td>
+      <td class="r" style="color:var(--leaf);font-weight:700">${m}%</td>
+      <td class="r"><b>${p.qty}</b></td>
+      <td class="r"><span class="pill ${low?'low':'ok'}">${low?'reorder':'ok'}</span></td></tr>`;}).join("");
+  const low=P.filter(p=>p.qty<=p.re).length;
+  document.getElementById("skuCount").textContent=P.length;
+  document.getElementById("stockValue").textContent=money(P.reduce((a,p)=>a+p.cost*p.qty,0)).replace(".00","");
+  document.getElementById("retailValue").textContent=money(P.reduce((a,p)=>a+p.sell*p.qty,0)).replace(".00","");
+  document.getElementById("lowCount").textContent=low;
+  const badge=document.getElementById("lowBadge");
+  badge.textContent=low; badge.style.display=low?"inline-block":"none";
+}
+
+// ---- today ----
+function drawDay(){
+  const today=new Date(), yest=new Date(); yest.setDate(today.getDate()-1);
+  const t=sales.filter(s=>sameDay(s.at,today)), y=sales.filter(s=>sameDay(s.at,yest));
+  const sum=t.reduce((a,s)=>a+tot(s),0), ysum=y.reduce((a,s)=>a+tot(s),0);
+  document.getElementById("dSales").textContent=money(sum);
+  document.getElementById("dCount").textContent=t.length;
+  document.getElementById("dProfit").textContent=money(t.reduce((a,s)=>a+prof(s),0));
+  document.getElementById("dAvg").textContent=money(t.length?sum/t.length:0);
+  document.getElementById("dVs").textContent = ysum
+    ? (sum>=ysum?"▲ ":"▼ ")+Math.abs(Math.round((sum-ysum)/ysum*100))+"% vs yesterday" : "";
+  document.getElementById("dayRows").innerHTML = t.length ? t.slice().reverse().map(s=>`<tr>
+      <td>${s.at.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</td>
+      <td>${s.lines.map(l=>l.n.split(" ")[0]+" ×"+l.q).join(", ")}</td>
+      <td>${s.pay||"Card"}</td>
+      <td class="r"><b>${money(tot(s))}</b></td>
+      <td class="r" style="color:#1668b8;font-weight:700">${money(prof(s))}</td></tr>`).join("")
+    : '<tr><td colspan="5" class="empty">No sales yet — take one on the Till tab</td></tr>';
+}
+
+// ---- month ----
+function drawMonth(){
+  const now=new Date();
+  const m=sales.filter(s=>s.at.getMonth()===now.getMonth()&&s.at.getFullYear()===now.getFullYear());
+  const sum=m.reduce((a,s)=>a+tot(s),0), pf=m.reduce((a,s)=>a+prof(s),0);
+  document.getElementById("mSales").textContent=money(sum);
+  document.getElementById("mProfit").textContent=money(pf);
+  document.getElementById("mMargin").textContent=(sum?Math.round(pf/sum*100):0)+"%";
+  const days=[];
+  for(let d=13;d>=0;d--){const dt=new Date(now);dt.setDate(now.getDate()-d);
+    days.push({dt,v:sales.filter(s=>sameDay(s.at,dt)).reduce((a,s)=>a+tot(s),0)});}
+  const max=Math.max(...days.map(d=>d.v),1);
+  document.getElementById("bars").innerHTML=days.map((d,i)=>
+    `<div class="bar ${i===days.length-1?'today':''}" style="height:${Math.max(4,d.v/max*100)}%"
+      title="${d.dt.toLocaleDateString('en-GB')} — ${money(d.v)}">
+       <b>${d.v?Math.round(d.v):''}</b><span>${d.dt.getDate()}/${d.dt.getMonth()+1}</span></div>`).join("");
+  const agg={};
+  m.forEach(s=>s.lines.forEach(l=>{const a=agg[l.n]||(agg[l.n]={q:0,t:0,p:0});
+    a.q+=l.q;a.t+=l.sell*l.q;a.p+=(l.sell-l.cost)*l.q;}));
+  const rows=Object.entries(agg).sort((a,b)=>b[1].p-a[1].p);
+  document.getElementById("mBest").textContent=rows.length?rows[0][0].split(" ")[0]:"—";
+  document.getElementById("topRows").innerHTML=rows.slice(0,8).map(([n,a])=>`<tr>
+      <td>${n}</td><td class="r">${a.q}</td><td class="r">${money(a.t)}</td>
+      <td class="r" style="color:#1668b8;font-weight:700">${money(a.p)}</td>
+      <td class="r" style="color:var(--mid)">${pf?Math.round(a.p/pf*100):0}%</td></tr>`).join("");
+}
+
+function drawAll(){drawStock();drawDay();drawMonth();}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));
+});
+drawQuick(); drawBasket(); drawAll();
+document.documentElement.dataset.js='1';
+</script>
+</body></html>

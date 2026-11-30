@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gold Harvester v8 — strategy simulator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <span class="sym">XAUUSD</span><span class="tf">M15</span>
+  <span class="ea"><i class="dot"></i>Gold Harvester v8</span>
+  <span class="sp"></span>
+  <span class="note">Simulation on generated prices · not real results · not advice</span>
+</header>
+<div class="wrap">
+  <section class="chartbox" aria-label="Price chart">
+    <canvas id="chart"></canvas>
+    <div class="legend"><span class="up">Candles</span><span class="ema">H1 EMA200 (trend filter)</span><span class="gridl">Grid entries</span></div>
+    <div class="controls">
+      <button id="play" class="btn p">▶ Play</button>
+      <button id="step" class="btn">Step 15 min</button>
+      <label>Speed <select id="speed"><option value="320">1×</option><option value="120" selected>3×</option><option value="40">8×</option></select></label>
+      <button id="newday" class="btn">New day</button>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="card verdict" id="verdict"></div>
+    <div class="card">
+      <div class="kv"><span>Balance</span><b id="bal"></b></div>
+      <div class="kv"><span>Equity</span><b id="eq"></b></div>
+      <div class="kv"><span>Today</span><b id="day"></b></div>
+      <div class="lock"><div class="lockbar"><i id="lockfill"></i></div><div class="lockl"><span>−$1,200 loss lock</span><span>+$400 profit lock</span></div></div>
+    </div>
+    <div class="card">
+      <h3>Open basket <small id="dir"></small></h3>
+      <table class="pos" id="pos"></table>
+    </div>
+    <div class="card"><h3>Journal</h3><ol class="log" id="log"></ol></div>
+    <div class="card rules"><h3>v8 rules</h3>
+      <ul><li>Buy above the H1 EMA200, sell below it</li><li>Grid step 1,000 points · lots 0.08 × 1.5</li><li>Whole basket closes on one take-profit</li><li>Day stops at +$400 or −$1,200 (equity)</li><li>The real EA also adapts take-profit to ATR and has a news filter, volatility cool-down and Monday-gap pause — not simulated here</li></ul></div>
+  </aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

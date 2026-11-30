@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16191C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Garage System — live demo</title>
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Signing in, or setting the garage up for the very first time. -->
+<div id="gate" class="gate">
+  <div class="gatecard">
+    <div class="mark"><span></span><span></span><span></span></div>
+    <h1 id="gate-title">Garage System</h1>
+    <p id="gate-sub" class="muted">Sign in to the workshop.</p>
+
+    <form id="login-form" autocomplete="on">
+      <label for="u">Username</label>
+      <input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="p">Password</label>
+      <input id="p" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn big" type="submit">Sign in</button>
+    </form>
+
+    <form id="setup-form" hidden autocomplete="on">
+      <label for="s-garage">Garage name</label>
+      <input id="s-garage" required maxlength="80">
+      <label for="s-user">Your username</label>
+      <input id="s-user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="s-pass">Choose a password</label>
+      <input id="s-pass" type="password" autocomplete="new-password" required minlength="8">
+      <p class="hint">At least 8 characters. Nobody else can see it — it is stored scrambled.</p>
+      <button class="btn big" type="submit">Set up the garage</button>
+    </form>
+
+    <p id="gate-msg" class="err" hidden></p>
+  </div>
+</div>
+
+<!-- The app. -->
+<div id="app" class="app" hidden>
+  <header class="top">
+    <h2 id="title">Today</h2>
+    <div class="sp"></div>
+    <span id="whoami" class="chip"></span>
+    <button id="signout" class="btn ghost sm">Sign out</button>
+  </header>
+
+  <main class="body">
+    <div id="pane-today"></div>
+    <div id="pane-ramps"   class="pane" hidden></div>
+    <div id="pane-jobs"    class="pane" hidden></div>
+    <div id="pane-clients" class="pane" hidden></div>
+    <div id="pane-bills"   class="pane" hidden></div>
+    <div id="pane-parts"   class="pane" hidden></div>
+    <div id="pane-money"   class="pane" hidden></div>
+    <div id="pane-mot"     class="pane" hidden></div>
+    <div id="pane-settings" class="pane" hidden></div>
+  </main>
+
+  <nav class="rail" id="rail">
+    <button class="nav on" data-p="today">
+      <svg viewBox="0 0 24 24"><path d="M3 10.2 12 3l9 7.2V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Today</span></button>
+    <button class="nav" data-p="ramps">
+      <svg viewBox="0 0 24 24"><path d="M3 17h18M5 17v-3h14v3"/><circle cx="7.5" cy="19.5" r="1.6"/><circle cx="16.5" cy="19.5" r="1.6"/><path d="M6 14l1.6-4.2A2 2 0 0 1 9.5 8.5h5a2 2 0 0 1 1.9 1.3L18 14"/></svg>
+      <span>Ramps</span></button>
+    <button class="nav" data-p="clients">
+      <svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/></svg>
+      <span>Clients</span></button>
+    <button class="nav" data-p="money">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3.5 3L21 6"/></svg>
+      <span>Money</span></button>
+    <button class="nav" data-more="1">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>More</span></button>
+  </nav>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="demo-server.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2712 @@
+{
+  "ingredients" : [
+    {
+      "low_level" : 5000,
+      "name" : "Flour (maida)",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 3000,
+      "name" : "Mozzarella cheese",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 1000,
+      "name" : "Pizza sauce",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 5000,
+      "name" : "Chicken boneless",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 2000,
+      "name" : "Vegetables (capsicum, onion, olive)",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 20,
+      "name" : "Pizza box small",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 20,
+      "name" : "Pizza box medium",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 20,
+      "name" : "Pizza box large",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 10,
+      "name" : "Train pizza box",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 30,
+      "name" : "Burger bun",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 30,
+      "name" : "Zinger fillet",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 2000,
+      "name" : "Coating flour",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 5000,
+      "name" : "Cooking oil",
+      "unit" : "ml"
+    },
+    {
+      "low_level" : 20,
+      "name" : "Chicken patty",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 20,
+      "name" : "Chapli kabab",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 10,
+      "name" : "Fish fillet",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 30,
+      "name" : "Cheese slice",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 2000,
+      "name" : "Mayo & sauces",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 1000,
+      "name" : "Lettuce",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 30,
+      "name" : "Tortilla wrap",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 30,
+      "name" : "Shawarma bread",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 30,
+      "name" : "Paratha",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 30,
+      "name" : "Spring roll sheet",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 50,
+      "name" : "Chicken wings",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 1000,
+      "name" : "Wing sauce",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 30,
+      "name" : "Cheese sticks (frozen)",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 50,
+      "name" : "Nuggets (frozen)",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 5000,
+      "name" : "Fries (frozen)",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 1000,
+      "name" : "Cheese sauce",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 2000,
+      "name" : "Pasta (dry)",
+      "unit" : "g"
+    },
+    {
+      "low_level" : 1000,
+      "name" : "Cream",
+      "unit" : "ml"
+    },
+    {
+      "low_level" : 12,
+      "name" : "Soft drink 1 L",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 12,
+      "name" : "Soft drink 1.5 L",
+      "unit" : "pcs"
+    },
+    {
+      "low_level" : 2,
+      "name" : "Pound cake",
+      "unit" : "pcs"
+    }
+  ],
+  "items" : [
+    {
+      "active" : true,
+      "category" : "Pizza",
+      "kind" : "item",
+      "name" : "Train Pizza",
+      "sort" : 0,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 2699,
+          "recipe" : [
+            {
+              "ingredient" : "Flour (maida)",
+              "qty" : 650
+            },
+            {
+              "ingredient" : "Mozzarella cheese",
+              "qty" : 350
+            },
+            {
+              "ingredient" : "Pizza sauce",
+              "qty" : 200
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 260
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 150
+            },
+            {
+              "ingredient" : "Train pizza box",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deals",
+      "kind" : "deal",
+      "name" : "Deal #1",
+      "sort" : 1,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+            {
+              "item" : "Small Pizza",
+              "qty" : 1,
+              "size" : ""
+            },
+            {
+              "item" : "Zinger Burger",
+              "qty" : 1,
+              "size" : ""
+            },
+            {
+              "item" : "Soft Drink 1 L",
+              "qty" : 1,
+              "size" : ""
+            }
+          ],
+          "price" : 999,
+          "recipe" : [
+
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deals",
+      "kind" : "deal",
+      "name" : "Deal #2",
+      "sort" : 1,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+            {
+              "item" : "Small Pizza",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "Soft Drink 1 L",
+              "qty" : 1,
+              "size" : ""
+            }
+          ],
+          "price" : 1199,
+          "recipe" : [
+
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deals",
+      "kind" : "deal",
+      "name" : "Deal #3",
+      "sort" : 1,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+            {
+              "item" : "Medium Pizza",
+              "qty" : 1,
+              "size" : ""
+            },
+            {
+              "item" : "Hot Wings",
+              "qty" : 1,
+              "size" : "Full"
+            },
+            {
+              "item" : "Soft Drink 1 L",
+              "qty" : 1,
+              "size" : ""
+            }
+          ],
+          "price" : 1699,
+          "recipe" : [
+
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deals",
+      "kind" : "deal",
+      "name" : "Deal #4",
+      "sort" : 1,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+            {
+              "item" : "Small Pizza",
+              "qty" : 1,
+              "size" : ""
+            },
+            {
+              "item" : "Chicken Burger",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "Chicken Shawarma",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "Soft Drink 1 L",
+              "qty" : 1,
+              "size" : ""
+            }
+          ],
+          "price" : 1499,
+          "recipe" : [
+
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deals",
+      "kind" : "deal",
+      "name" : "Deal #5",
+      "sort" : 1,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+            {
+              "item" : "Medium Pizza",
+              "qty" : 1,
+              "size" : ""
+            },
+            {
+              "item" : "Chicken Burger",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "Chicken Shawarma",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "French Fries",
+              "qty" : 1,
+              "size" : "Half"
+            },
+            {
+              "item" : "Soft Drink 1 L",
+              "qty" : 1,
+              "size" : ""
+            }
+          ],
+          "price" : 2099,
+          "recipe" : [
+
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deals",
+      "kind" : "deal",
+      "name" : "Deal #6",
+      "sort" : 1,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+            {
+              "item" : "Large Pizza",
+              "qty" : 1,
+              "size" : ""
+            },
+            {
+              "item" : "Zinger Burger",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "Hot Wings",
+              "qty" : 1,
+              "size" : "Half"
+            },
+            {
+              "item" : "French Fries",
+              "qty" : 1,
+              "size" : "Half"
+            },
+            {
+              "item" : "Soft Drink 1.5 L",
+              "qty" : 1,
+              "size" : ""
+            }
+          ],
+          "price" : 2499,
+          "recipe" : [
+
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deals",
+      "kind" : "deal",
+      "name" : "Deal #7",
+      "sort" : 1,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+            {
+              "item" : "Small Pizza",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "Zinger Burger",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "Hot Wings",
+              "qty" : 1,
+              "size" : "Half"
+            },
+            {
+              "item" : "Soft Drink 1.5 L",
+              "qty" : 1,
+              "size" : ""
+            }
+          ],
+          "price" : 2599,
+          "recipe" : [
+
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deals",
+      "kind" : "deal",
+      "name" : "Birthday Offer",
+      "sort" : 1,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+            {
+              "item" : "Small Pizza",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "Large Pizza",
+              "qty" : 1,
+              "size" : ""
+            },
+            {
+              "item" : "Zinger Burger",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "Chicken Burger",
+              "qty" : 2,
+              "size" : ""
+            },
+            {
+              "item" : "French Fries",
+              "qty" : 2,
+              "size" : "Half"
+            },
+            {
+              "item" : "Pound Cake",
+              "qty" : 1,
+              "size" : ""
+            },
+            {
+              "item" : "Soft Drink 1.5 L",
+              "qty" : 2,
+              "size" : ""
+            }
+          ],
+          "price" : 4999,
+          "recipe" : [
+
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Burgers",
+      "kind" : "item",
+      "name" : "Special Burger",
+      "sort" : 2,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 499,
+          "recipe" : [
+            {
+              "ingredient" : "Burger bun",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Zinger fillet",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Cheese slice",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 15
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Burgers",
+      "kind" : "item",
+      "name" : "Patty Burger",
+      "sort" : 2,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 249,
+          "recipe" : [
+            {
+              "ingredient" : "Burger bun",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Chicken patty",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 15
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Burgers",
+      "kind" : "item",
+      "name" : "Chapli Burger",
+      "sort" : 2,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 299,
+          "recipe" : [
+            {
+              "ingredient" : "Burger bun",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Chapli kabab",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 15
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Burgers",
+      "kind" : "item",
+      "name" : "Tikka Burger",
+      "sort" : 2,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 249,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Burger bun",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 15
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Burgers",
+      "kind" : "item",
+      "name" : "Zinger Burger",
+      "sort" : 2,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 349,
+          "recipe" : [
+            {
+              "ingredient" : "Burger bun",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Zinger fillet",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 15
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Burgers",
+      "kind" : "item",
+      "name" : "Tower Burger",
+      "sort" : 2,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 549,
+          "recipe" : [
+            {
+              "ingredient" : "Burger bun",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Zinger fillet",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 70
+            },
+            {
+              "ingredient" : "Chicken patty",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Cheese slice",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 15
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Burgers",
+      "kind" : "item",
+      "name" : "Double Decker Burger",
+      "sort" : 2,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 599,
+          "recipe" : [
+            {
+              "ingredient" : "Burger bun",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Zinger fillet",
+              "qty" : 2
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Cheese slice",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 35
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 20
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Burgers",
+      "kind" : "item",
+      "name" : "Lava Burger",
+      "sort" : 2,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 899,
+          "recipe" : [
+            {
+              "ingredient" : "Burger bun",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Zinger fillet",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 15
+            },
+            {
+              "ingredient" : "Cheese sauce",
+              "qty" : 60
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Burgers",
+      "kind" : "item",
+      "name" : "Fish Burger",
+      "sort" : 2,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 599,
+          "recipe" : [
+            {
+              "ingredient" : "Burger bun",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Fish fillet",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 15
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Chicken Wrap",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 399,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Tortilla wrap",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Chicken Cheese Wrap",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 449,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Cheese slice",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Tortilla wrap",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Zinger Wrap",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 449,
+          "recipe" : [
+            {
+              "ingredient" : "Zinger fillet",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Tortilla wrap",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Zinger Cheese Wrap",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 499,
+          "recipe" : [
+            {
+              "ingredient" : "Zinger fillet",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Cheese slice",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Tortilla wrap",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Chicken Shawarma",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 199,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Shawarma bread",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Chicken Cheese Shawarma",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 249,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Cheese slice",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Shawarma bread",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Zinger Shawarma",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 349,
+          "recipe" : [
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Zinger fillet",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Shawarma bread",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Chicken Paratha",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 249,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Paratha",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Chicken Cheese Paratha",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 299,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Cheese slice",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Paratha",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Zinger Paratha",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 349,
+          "recipe" : [
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Zinger fillet",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Paratha",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Zinger Cheese Paratha",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 399,
+          "recipe" : [
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Zinger fillet",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Cheese slice",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Paratha",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Wraps & Shawarma",
+      "kind" : "item",
+      "name" : "Spring Roll",
+      "sort" : 3,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 299,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Spring roll sheet",
+              "qty" : 4
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Starters",
+      "kind" : "item",
+      "name" : "Hot Wings",
+      "sort" : 4,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 349,
+          "recipe" : [
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 6
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 649,
+          "recipe" : [
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 200
+            },
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 12
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Starters",
+      "kind" : "item",
+      "name" : "Oven Baked Wings",
+      "sort" : 4,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 349,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 6
+            },
+            {
+              "ingredient" : "Wing sauce",
+              "qty" : 40
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 699,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 12
+            },
+            {
+              "ingredient" : "Wing sauce",
+              "qty" : 80
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Starters",
+      "kind" : "item",
+      "name" : "Peri Peri Wings",
+      "sort" : 4,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 349,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 6
+            },
+            {
+              "ingredient" : "Wing sauce",
+              "qty" : 40
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 699,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 12
+            },
+            {
+              "ingredient" : "Wing sauce",
+              "qty" : 80
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Starters",
+      "kind" : "item",
+      "name" : "Honey Wings",
+      "sort" : 4,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 399,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 6
+            },
+            {
+              "ingredient" : "Wing sauce",
+              "qty" : 40
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 799,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 12
+            },
+            {
+              "ingredient" : "Wing sauce",
+              "qty" : 80
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Starters",
+      "kind" : "item",
+      "name" : "BBQ Wings",
+      "sort" : 4,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 399,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 6
+            },
+            {
+              "ingredient" : "Wing sauce",
+              "qty" : 40
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 799,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 12
+            },
+            {
+              "ingredient" : "Wing sauce",
+              "qty" : 80
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Starters",
+      "kind" : "item",
+      "name" : "Dynamite Wings",
+      "sort" : 4,
+      "variants" : [
+        {
+          "note" : "3 pieces",
+          "parts" : [
+
+          ],
+          "price" : 299,
+          "recipe" : [
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 50
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 3
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "6 pieces",
+          "parts" : [
+
+          ],
+          "price" : 599,
+          "recipe" : [
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Chicken wings",
+              "qty" : 6
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Starters",
+      "kind" : "item",
+      "name" : "Chicken Strips",
+      "sort" : 4,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 349,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 150
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 50
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 100
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 699,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 300
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 200
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Starters",
+      "kind" : "item",
+      "name" : "Cheese Stick",
+      "sort" : 4,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 0,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Cheese sticks (frozen)",
+              "qty" : 4
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 0,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Cheese sticks (frozen)",
+              "qty" : 8
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Starters",
+      "kind" : "item",
+      "name" : "Nuggets",
+      "sort" : 4,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 349,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Nuggets (frozen)",
+              "qty" : 6
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 649,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 160
+            },
+            {
+              "ingredient" : "Nuggets (frozen)",
+              "qty" : 12
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Starters",
+      "kind" : "item",
+      "name" : "Donner",
+      "sort" : 4,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 599,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 150
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Shawarma bread",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 100
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 1199,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 300
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Shawarma bread",
+              "qty" : 2
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 200
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Fries",
+      "kind" : "item",
+      "name" : "Loaded Fries",
+      "sort" : 5,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 349,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 200
+            },
+            {
+              "ingredient" : "Cheese sauce",
+              "qty" : 50
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 599,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 400
+            },
+            {
+              "ingredient" : "Cheese sauce",
+              "qty" : 100
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Fries",
+      "kind" : "item",
+      "name" : "Crunchy Loaded Fries",
+      "sort" : 5,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 399,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 200
+            },
+            {
+              "ingredient" : "Cheese sauce",
+              "qty" : 50
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 799,
+          "recipe" : [
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Coating flour",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 160
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 400
+            },
+            {
+              "ingredient" : "Cheese sauce",
+              "qty" : 100
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Fries",
+      "kind" : "item",
+      "name" : "Mayo Fries",
+      "sort" : 5,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 299,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 50
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 200
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 449,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 90
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 350
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Fries",
+      "kind" : "item",
+      "name" : "Masala Fries",
+      "sort" : 5,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 199,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 50
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 150
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 299,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 300
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Fries",
+      "kind" : "item",
+      "name" : "French Fries",
+      "sort" : 5,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 199,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 50
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 150
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 299,
+          "recipe" : [
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Fries (frozen)",
+              "qty" : 300
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Pasta",
+      "kind" : "item",
+      "name" : "Creamy Pasta",
+      "sort" : 6,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 399,
+          "recipe" : [
+            {
+              "ingredient" : "Mozzarella cheese",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Pasta (dry)",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Cream",
+              "qty" : 80
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 699,
+          "recipe" : [
+            {
+              "ingredient" : "Mozzarella cheese",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Pasta (dry)",
+              "qty" : 200
+            },
+            {
+              "ingredient" : "Cream",
+              "qty" : 160
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Pasta",
+      "kind" : "item",
+      "name" : "Lasagna Pasta",
+      "sort" : 6,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 399,
+          "recipe" : [
+            {
+              "ingredient" : "Mozzarella cheese",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Pizza sauce",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Pasta (dry)",
+              "qty" : 120
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 699,
+          "recipe" : [
+            {
+              "ingredient" : "Mozzarella cheese",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Pizza sauce",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 160
+            },
+            {
+              "ingredient" : "Pasta (dry)",
+              "qty" : 240
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Pasta",
+      "kind" : "item",
+      "name" : "Alfredo Pasta",
+      "sort" : 6,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 399,
+          "recipe" : [
+            {
+              "ingredient" : "Mozzarella cheese",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Pasta (dry)",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Cream",
+              "qty" : 100
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 699,
+          "recipe" : [
+            {
+              "ingredient" : "Mozzarella cheese",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Pasta (dry)",
+              "qty" : 200
+            },
+            {
+              "ingredient" : "Cream",
+              "qty" : 200
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Pasta",
+      "kind" : "item",
+      "name" : "Macaroni Pasta",
+      "sort" : 6,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 399,
+          "recipe" : [
+            {
+              "ingredient" : "Pizza sauce",
+              "qty" : 50
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 50
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 30
+            },
+            {
+              "ingredient" : "Pasta (dry)",
+              "qty" : 100
+            }
+          ],
+          "size" : "Half"
+        },
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 699,
+          "recipe" : [
+            {
+              "ingredient" : "Pizza sauce",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Pasta (dry)",
+              "qty" : 200
+            }
+          ],
+          "size" : "Full"
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deal parts",
+      "kind" : "part",
+      "name" : "Small Pizza",
+      "sort" : 7,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 0,
+          "recipe" : [
+            {
+              "ingredient" : "Flour (maida)",
+              "qty" : 150
+            },
+            {
+              "ingredient" : "Mozzarella cheese",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Pizza sauce",
+              "qty" : 50
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 40
+            },
+            {
+              "ingredient" : "Pizza box small",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deal parts",
+      "kind" : "part",
+      "name" : "Medium Pizza",
+      "sort" : 7,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 0,
+          "recipe" : [
+            {
+              "ingredient" : "Flour (maida)",
+              "qty" : 250
+            },
+            {
+              "ingredient" : "Mozzarella cheese",
+              "qty" : 140
+            },
+            {
+              "ingredient" : "Pizza sauce",
+              "qty" : 80
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 100
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 60
+            },
+            {
+              "ingredient" : "Pizza box medium",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deal parts",
+      "kind" : "part",
+      "name" : "Large Pizza",
+      "sort" : 7,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 0,
+          "recipe" : [
+            {
+              "ingredient" : "Flour (maida)",
+              "qty" : 400
+            },
+            {
+              "ingredient" : "Mozzarella cheese",
+              "qty" : 220
+            },
+            {
+              "ingredient" : "Pizza sauce",
+              "qty" : 120
+            },
+            {
+              "ingredient" : "Chicken boneless",
+              "qty" : 160
+            },
+            {
+              "ingredient" : "Vegetables (capsicum, onion, olive)",
+              "qty" : 90
+            },
+            {
+              "ingredient" : "Pizza box large",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deal parts",
+      "kind" : "part",
+      "name" : "Chicken Burger",
+      "sort" : 7,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 0,
+          "recipe" : [
+            {
+              "ingredient" : "Burger bun",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Cooking oil",
+              "qty" : 20
+            },
+            {
+              "ingredient" : "Chicken patty",
+              "qty" : 1
+            },
+            {
+              "ingredient" : "Mayo & sauces",
+              "qty" : 25
+            },
+            {
+              "ingredient" : "Lettuce",
+              "qty" : 15
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deal parts",
+      "kind" : "part",
+      "name" : "Soft Drink 1 L",
+      "sort" : 7,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 0,
+          "recipe" : [
+            {
+              "ingredient" : "Soft drink 1 L",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deal parts",
+      "kind" : "part",
+      "name" : "Soft Drink 1.5 L",
+      "sort" : 7,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 0,
+          "recipe" : [
+            {
+              "ingredient" : "Soft drink 1.5 L",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    },
+    {
+      "active" : true,
+      "category" : "Deal parts",
+      "kind" : "part",
+      "name" : "Pound Cake",
+      "sort" : 7,
+      "variants" : [
+        {
+          "note" : "",
+          "parts" : [
+
+          ],
+          "price" : 0,
+          "recipe" : [
+            {
+              "ingredient" : "Pound cake",
+              "qty" : 1
+            }
+          ],
+          "size" : ""
+        }
+      ]
+    }
+  ],
+  "settings" : {
+    "recipes_draft" : "1",
+    "shop_name" : "Master Pizza"
+  },
+  "tables" : 10
+}

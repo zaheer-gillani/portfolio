@@ -1,0 +1,453 @@
+<!doctype html><html lang="en"><head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>Amir Electronics</title>
+
+<meta name="theme-color" content="#0f5fa8">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Amir">
+<style>
+:root{
+  --ink:#0b1c2f;--mid:#5f7793;--faint:#93abca;--line:#e3ecf6;--line2:#f1f6fb;
+  --brand:#0f5fa8;--brand2:#3ea3e8;--deep:#072b52;--ios:#007aff;
+  --green:#12a05f;--greensoft:#e8f8f0;--amber:#e08a12;--ambersoft:#fdf4e5;
+  --red:#e0453a;--redsoft:#fdeeed;
+  --top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{height:100dvh;min-height:100dvh;overscroll-behavior:none;
+  position:fixed;inset:0;overflow:hidden}
+body{margin:0;background:#f2f7fc;color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;user-select:none}
+
+/* ---------- role picker ---------- */
+#gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;
+  padding:28px 24px calc(28px + var(--bot));color:#fff;
+  background:radial-gradient(700px 420px at 80% -12%,rgba(255,255,255,.20),rgba(255,255,255,0) 60%),
+    linear-gradient(160deg,#062a50,#0f5fa8 52%,#3ea3e8)}
+#gate.hide{display:none}
+.mark{width:78px;height:78px;border-radius:22px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;
+  font-size:29px;font-weight:800;letter-spacing:-1px;margin-bottom:22px}
+#gate h1{margin:0 0 6px;font-size:33px;font-weight:800;letter-spacing:-1px}
+#gate p{margin:0 0 34px;opacity:.9;font-size:16px}
+.pick{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);border-radius:18px;
+  padding:19px;margin-bottom:13px;display:flex;align-items:center;gap:15px;cursor:pointer}
+.pick:active{transform:scale(.985)}
+.pick .e{font-size:28px}
+.pick b{display:block;font-size:17.5px}
+.pick span{font-size:13.5px;opacity:.85}
+.pick .go{margin-left:auto;font-size:21px;opacity:.7}
+.gfoot{margin-top:20px;text-align:center;font-size:12.5px;opacity:.65}
+
+/* ---------- app shell ---------- */
+#app{display:none;flex-direction:column;height:100dvh}
+#app.on{display:flex}
+.hdr{color:#fff;background:radial-gradient(420px 240px at 88% -30%,rgba(255,255,255,.22),rgba(255,255,255,0) 62%),
+    linear-gradient(150deg,var(--deep),var(--brand) 56%,var(--brand2));
+  padding:calc(var(--top) + 18px) 18px 50px;flex-shrink:0;position:relative;z-index:2}
+.rowb{display:flex;justify-content:space-between;align-items:center}
+.hi{font-size:12.5px;opacity:.85}
+.nm{font-size:22px;font-weight:800;letter-spacing:-.6px;margin-top:2px}
+.sb{font-size:12px;opacity:.85;margin-top:3px}
+.av{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;
+  align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
+.sw{background:rgba(255,255,255,.18);border:.5px solid rgba(255,255,255,.34);color:#fff;
+  border-radius:99px;padding:7px 14px;font-size:11.5px;font-weight:700;cursor:pointer;
+  backdrop-filter:blur(6px);letter-spacing:.2px}
+.sw:active{opacity:.6}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:36px 14px calc(24px + var(--bot));overscroll-behavior:contain}
+.lift{margin-top:-36px}
+nav{flex-shrink:0;background:rgba(252,253,255,.97);backdrop-filter:saturate(180%) blur(20px);
+  border-top:.5px solid rgba(0,0,0,.10);display:flex;padding:7px 4px calc(6px + var(--bot));
+  position:relative;z-index:3}
+nav div{flex:1;text-align:center;color:#96abc2;font-size:10px;font-weight:600;cursor:pointer;
+  padding:3px 0 2px;letter-spacing:.1px;transition:color .15s}
+nav div .ti{display:block;height:26px;margin-bottom:2px}
+nav div .ti svg{width:25px;height:25px;display:inline-block;vertical-align:middle}
+nav div.on{color:var(--ios);font-weight:700}
+nav div:active{opacity:.55}
+
+.card{background:#fff;border:.5px solid rgba(11,28,47,.08);border-radius:20px;padding:17px;
+  margin-bottom:12px;box-shadow:0 1px 2px rgba(11,28,47,.04),0 12px 28px -22px rgba(11,28,47,.55)}
+.card.hero{border:none;box-shadow:0 2px 6px rgba(11,28,47,.06),0 20px 38px -24px rgba(11,28,47,.6)}
+h4{margin:20px 0 9px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;
+  color:#8299b3;padding:0 6px}
+.k2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.k3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.kb{background:#fff;border:.5px solid rgba(11,28,47,.08);border-radius:16px;padding:13px 10px;
+  text-align:center;box-shadow:0 1px 2px rgba(11,28,47,.04)}
+.kb b{display:block;font-size:20px;font-weight:800;color:var(--deep);line-height:1.1;
+  letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.kb span{display:block;font-size:10.5px;color:var(--mid);margin-top:3px;font-weight:600}
+.kb.g b{color:var(--green)}.kb.r b{color:var(--red)}.kb.a b{color:var(--amber)}
+.ring{width:96px;height:96px;flex:0 0 96px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;position:relative}
+.ring i{position:absolute;inset:11px;background:#fff;border-radius:50%;
+  box-shadow:inset 0 1px 3px rgba(11,28,47,.07)}
+.ring b{position:relative;font-size:22px;font-weight:800;color:var(--deep);line-height:1;text-align:center}
+.ring b small{display:block;font-size:9.5px;color:var(--mid);font-weight:700;margin-top:2px}
+.bar{height:9px;border-radius:99px;background:#e7eff8;overflow:hidden;margin:9px 0 5px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0f5fa8,#3ea3e8)}
+.bar.g i{background:linear-gradient(90deg,#0e8a52,#2fc47f)}
+.bar.a i{background:linear-gradient(90deg,#c9780f,#f0a93a)}
+.due{background:linear-gradient(140deg,#0e8a52,#2fc47f);color:#fff;border-radius:18px;padding:17px;
+  box-shadow:0 16px 30px -16px rgba(18,160,95,.9);margin-bottom:11px}
+.due .amt{font-size:31px;font-weight:800;line-height:1;margin:5px 0 2px}
+.bt{border:none;border-radius:14px;padding:15px;width:100%;font-weight:800;font-size:15.5px;
+  margin-top:14px;cursor:pointer;background:#fff;color:#0d7a48;letter-spacing:-.2px;
+  box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.bt:active{transform:scale(.985);opacity:.9}
+.bt.blue{background:var(--ios);color:#fff}
+.li{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2)}
+.li:last-child{border-bottom:none}
+.li:active{opacity:.55}
+.ic{width:43px;height:43px;border-radius:12px;background:var(--line2);display:flex;align-items:center;
+  justify-content:center;font-size:20px;flex-shrink:0}
+.li b{display:block;font-size:14.5px;line-height:1.3}
+.li span{font-size:12px;color:var(--mid)}
+.li .rt{margin-left:auto;text-align:right;font-size:13px;font-weight:800;white-space:nowrap}
+.tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  padding:3px 8px;border-radius:99px;background:var(--line2);color:var(--mid)}
+.tag.g{background:var(--greensoft);color:var(--green)}
+.tag.a{background:var(--ambersoft);color:var(--amber)}
+.tag.r{background:var(--redsoft);color:var(--red)}
+.tag.b{background:#e6f1fd;color:var(--brand)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pr{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;text-align:center}
+.pr .em{font-size:28px}.pr b{display:block;font-size:12.8px;margin-top:5px;line-height:1.3}
+.pr .mo{font-size:13.5px;font-weight:800;color:var(--green);margin-top:5px}
+.pr .mo small{display:block;font-size:9.5px;color:var(--mid);font-weight:600}
+.pr .cash{font-size:10.5px;color:var(--faint)}
+.srch{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  color:var(--faint);font-size:13.5px;margin-bottom:11px}
+.seg{display:flex;gap:6px;margin-bottom:11px;overflow-x:auto;padding-bottom:2px}
+.seg span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;
+  font-size:12px;font-weight:700;white-space:nowrap;color:var(--mid)}
+.seg span.on{background:var(--ios);color:#fff;border-color:var(--ios)}
+.mb{display:flex;align-items:flex-end;gap:6px;height:84px;margin-top:8px}
+.mb div{flex:1;background:linear-gradient(180deg,#3ea3e8,#0f5fa8);border-radius:5px 5px 0 0;position:relative}
+.mb div span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:9.5px;color:var(--mid)}
+.mb div.hot{background:linear-gradient(180deg,#2fc47f,#0e8a52)}
+.scr{display:none}.scr.on{display:block}
+.demo{background:var(--ambersoft);border:1px solid #f0dcb4;border-radius:12px;padding:11px 13px;
+  font-size:12px;color:#8a5a10;margin:12px 0 0}
+</style></head><body>
+
+<!-- ---------- role picker ---------- -->
+<div id="gate">
+  <div class="mark">AE</div>
+  <h1>Amir Electronics</h1>
+  <p>12 branches across Gujrat. Sign in to continue.</p>
+  <div class="pick" onclick="open_('c')"><div class="e">👤</div>
+    <div><b>I'm a Customer</b><span>Track my instalments and shop</span></div>
+    <div class="go">›</div></div>
+  <div class="pick" onclick="open_('e')"><div class="e">🧑‍💼</div>
+    <div><b>I'm Staff</b><span>My leads, targets and attendance</span></div>
+    <div class="go">›</div></div>
+  <div class="gfoot">Demonstration app · built by Zaheer Gillani</div>
+</div>
+
+<!-- ---------- app ---------- -->
+<div id="app">
+  <div class="hdr">
+    <div class="rowb">
+      <div>
+        <div class="hi" id="hHi">Assalam o Alaikum</div>
+        <div class="nm" id="hNm">Ahmed Raza</div>
+        <div class="sb" id="hSb">AE-10428 · Kharian Branch</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+        <div class="av" id="hAv">AR</div>
+        <button class="sw" onclick="back()">Switch</button>
+      </div>
+    </div>
+  </div>
+  <main id="main"></main>
+  <nav id="nav"></nav>
+</div>
+
+<script>
+/* ---------- tab icons, drawn not emoji ---------- */
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.4 12 3l9 7.4"/><path d="M5.5 9.6V20a1 1 0 0 0 1 1h3.2v-5.3h4.6V21h3.2a1 1 0 0 0 1-1V9.6"/></svg>',
+  plans:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>',
+  shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.3 12.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8Z"/><path d="M8.6 7V5.6a3.4 3.4 0 0 1 6.8 0V7"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20.4a7.6 7.6 0 0 1 14.8 0"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg>'
+};
+
+/* ------------------------------------------------------------------ data */
+const SHOP = [
+  ['📺','Samsung 55" Smart TV',165000,8200],['❄️','Dawlance Fridge 18cu',195000,9600],
+  ['🌬️','Gree 1.5 Ton Inverter',205000,10300],['🌀','Haier Auto Washer',98000,4900],
+  ['📱','Samsung Galaxy A16',62000,3200],['☀️','Inverex Solar 3kW',185000,9300],
+  ['🔋','Homage UPS + Battery',72000,3700],['🧊','Waves Deep Freezer',112000,5700]
+];
+const money = n => 'Rs ' + n.toLocaleString();
+
+/* ------------------------------------------------------------------ screens */
+const CUST = {
+ who:{hi:'Assalam o Alaikum',nm:'Ahmed Raza',sb:'AE-10428 · Kharian Branch',av:'AR'},
+ tabs:[[I.home,'Home'],[I.plans,'My Plans'],[I.shop,'Shop'],[I.user,'Account']],
+ s:[
+  () => `<div class="lift">
+    <div class="card hero">
+      <div style="display:flex;gap:14px;align-items:center">
+        <div class="ring" style="background:conic-gradient(#12a05f 0% 58%,#e7eff8 58% 100%)">
+          <i></i><b>58%<small>PAID</small></b></div>
+        <div style="min-width:0"><span class="tag b">ACTIVE PLAN</span>
+          <b style="display:block;font-size:16px;margin-top:6px;line-height:1.3">Haier 1 Ton Inverter AC</b>
+          <span style="font-size:12px;color:var(--mid)">12-month plan · started Mar 2026</span></div>
+      </div>
+      <div class="k3" style="margin-top:14px">
+        <div class="kb g"><b>7</b><span>PAID</span></div>
+        <div class="kb a"><b>5</b><span>LEFT</span></div>
+        <div class="kb"><b>7,800</b><span>MONTHLY</span></div>
+      </div>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--mid);display:flex;justify-content:space-between">
+        <span>Paid <b style="color:var(--green)">Rs 54,600</b></span>
+        <span>Remaining <b style="color:var(--ink)">Rs 39,000</b></span></div>
+      <div class="bar g"><i style="width:58%"></i></div>
+    </div>
+    <div class="due">
+      <div style="font-size:12px;opacity:.9">NEXT PAYMENT DUE</div>
+      <div class="amt">Rs 7,800</div>
+      <div style="font-size:12.5px;opacity:.94">Due 5 September 2026 · in 8 days</div>
+      <button class="bt" onclick="say('This would open JazzCash, EasyPaisa or bank transfer.')">Pay now</button>
+    </div>
+    <h4>Recent payments</h4>
+    <div class="card" style="padding:6px 16px">
+      ${[['August','5 Aug 2026 · EasyPaisa'],['July','4 Jul 2026 · Cash at branch'],
+         ['June','5 Jun 2026 · JazzCash'],['May','6 May 2026 · EasyPaisa']]
+        .map(p=>`<div class="li"><div class="ic">✅</div><div><b>${p[0]} instalment</b>
+        <span>${p[1]}</span></div><div class="rt" style="color:var(--green)">Rs 7,800</div></div>`).join('')}
+    </div></div>`,
+
+  () => `<h4>Active</h4>
+    ${[['Haier 1 Ton Inverter AC','12 Mar 2026','Rs 93,600',58,'7 of 12 paid · Rs 39,000 remaining','5 LEFT'],
+       ['Dawlance Fridge 14 cu ft','08 Jan 2026','Rs 81,600',75,'9 of 12 paid · Rs 20,400 remaining','3 LEFT']]
+      .map(p=>`<div class="card"><div class="rowb"><b style="font-size:14.5px">${p[0]}</b>
+      <span class="tag a">${p[5]}</span></div>
+      <span style="font-size:12px;color:var(--mid)">Bought ${p[1]} · ${p[2]} total</span>
+      <div class="bar g"><i style="width:${p[3]}%"></i></div>
+      <div style="font-size:11.5px;color:var(--mid)">${p[4]}</div></div>`).join('')}
+    <h4>Finished</h4>
+    ${[['Samsung 43" LED TV','20 Feb 2025','Rs 85,000','18 Feb 2026'],
+       ['Homage UPS + Battery','05 Aug 2024','Rs 72,000','03 Aug 2025']]
+      .map(p=>`<div class="card" style="opacity:.72"><div class="rowb">
+      <b style="font-size:14.5px">${p[0]}</b><span class="tag g">COMPLETED</span></div>
+      <span style="font-size:12px;color:var(--mid)">Bought ${p[1]} · ${p[2]}</span>
+      <div class="bar g"><i style="width:100%"></i></div>
+      <div style="font-size:11.5px;color:var(--mid)">Fully paid on ${p[3]} ✓</div></div>`).join('')}
+    <div class="card" style="text-align:center;background:var(--greensoft);border-color:#bfe6d5">
+      <b style="font-size:14.5px;color:var(--green)">You are a trusted customer ⭐</b>
+      <div style="font-size:12.5px;color:var(--mid);margin-top:3px">
+        4 purchases · never missed a payment · eligible for a higher limit</div></div>`,
+
+  () => `<div style="padding-top:14px"></div>
+    <div class="srch">🔍 Search TVs, fridges, AC, mobiles…</div>
+    <div class="seg"><span class="on">All</span><span>TV</span><span>Fridge</span><span>AC</span>
+      <span>Washing</span><span>Mobile</span><span>Solar</span></div>
+    <div class="pgrid">${SHOP.map(p=>`<div class="pr" onclick="say('This would open ${p[1]} with full details and an apply button.')">
+      <div class="em">${p[0]}</div><b>${p[1]}</b><div class="cash">${money(p[2])} cash</div>
+      <div class="mo">${money(p[3])}<small>PER MONTH</small></div></div>`).join('')}</div>`,
+
+  () => `<div class="lift">
+    <div class="k2"><div class="kb g"><b>Rs 2.1L</b><span>TOTAL PURCHASED</span></div>
+      <div class="kb"><b>100%</b><span>ON-TIME RECORD</span></div></div>
+    <h4>My details</h4>
+    <div class="card" style="padding:6px 16px">
+      ${[['📱','0321 987 6543','Mobile number'],['🆔','34201-XXXXXXX-9','CNIC on file'],
+         ['🏬','Kharian Branch','Main Bazaar · Usman Tariq'],['📄','Guarantor','Verified ✓']]
+        .map(r=>`<div class="li"><div class="ic">${r[0]}</div><div><b>${r[1]}</b>
+        <span>${r[2]}</span></div></div>`).join('')}
+    </div>
+    <h4>Help</h4>
+    <div class="card" style="padding:6px 16px">
+      <div class="li" onclick="wa()"><div class="ic">💬</div><div><b>WhatsApp my branch</b>
+        <span>Usman replies in minutes</span></div><div class="rt">›</div></div>
+      <div class="li" onclick="say('This would download a PDF of every payment.')">
+        <div class="ic">🧾</div><div><b>Download statement</b><span>All payments, PDF</span></div>
+        <div class="rt">›</div></div>
+      <div class="li" onclick="say('Reminders are sent 3 days before each due date.')">
+        <div class="ic">🔔</div><div><b>Payment reminders</b><span>On · 3 days before</span></div>
+        <div class="rt">›</div></div>
+    </div>
+    <div class="demo">Demonstration app. Names, purchases and figures are examples.</div></div>`
+ ]
+};
+
+const EMP = {
+ who:{hi:'Good morning',nm:'Usman Tariq',sb:'Sales Executive · Kharian · EMP-047',av:'UT'},
+ tabs:[[I.chart,'Dashboard'],[I.cash,'Sales'],[I.cal,'Attendance'],[I.user,'Profile']],
+ s:[
+  () => `<div class="lift">
+    <div class="card hero">
+      <div class="rowb"><b style="font-size:14.5px">This month's target</b>
+        <span class="tag a">18 DAYS LEFT</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:9px">
+        <div><b style="font-size:27px;color:var(--deep)">Rs 8.4L</b>
+          <span style="font-size:12px;color:var(--mid)"> of Rs 12L</span></div>
+        <b style="font-size:20px;color:var(--amber)">70%</b></div>
+      <div class="bar a"><i style="width:70%"></i></div>
+      <div style="font-size:11.5px;color:var(--mid)">Rs 3.6L to go · about 4 more sales</div>
+    </div>
+    <div class="k2">
+      <div class="kb a"><b>2</b><span>LEADS WAITING</span></div>
+      <div class="kb g"><b>7</b><span>SOLD THIS MONTH</span></div>
+      <div class="kb"><b>22</b><span>LEADS RECEIVED</span></div>
+      <div class="kb"><b>77 min</b><span>AVG REPLY TIME</span></div></div>
+    <h4>Leads waiting for you</h4>
+    <div class="card" style="padding:6px 16px">
+      <div class="li" onclick="wa()"><div class="ic" style="background:var(--ambersoft)">🔥</div>
+        <div><b>Shahid Gondal</b><span>Xiaomi Redmi Note 14 · instalments</span></div>
+        <div class="rt"><span class="tag r">14 MIN</span></div></div>
+      <div class="li" onclick="wa()"><div class="ic" style="background:var(--ambersoft)">🔥</div>
+        <div><b>Ayesha Malik</b><span>Haier washing machine · cash</span></div>
+        <div class="rt"><span class="tag a">1 HR</span></div></div>
+    </div>
+    <h4>Your last 7 days</h4>
+    <div class="card"><div class="mb">
+      ${[['Mon',40],['Tue',65],['Wed',30],['Thu',80],['Fri',55],['Sat',100],['Sun',45]]
+        .map(d=>`<div class="${d[1]===100?'hot':''}" style="height:${d[1]}%"><span>${d[0]}</span></div>`).join('')}
+    </div><div style="margin-top:24px;font-size:11.5px;color:var(--mid);text-align:center">
+      Saturday is your best day — 3 sales</div></div></div>`,
+
+  () => `<div style="padding-top:14px"></div>
+    <div class="k3"><div class="kb g"><b>7</b><span>SOLD</span></div>
+      <div class="kb"><b>Rs 8.4L</b><span>VALUE</span></div>
+      <div class="kb a"><b>32%</b><span>CLOSE RATE</span></div></div>
+    <h4>Branch league — this month</h4>
+    <div class="card" style="padding:6px 16px">
+      ${[['🥇','Bilal Ahmed','Gujrat City','12 sold',0],['🥈','Usman Tariq — you','Kharian','7 sold',1],
+         ['🥉','Kashif Nawaz','Lalamusa','6 sold',0],['4','Hamza Iqbal','Sarai Alamgir','6 sold',0]]
+        .map(r=>`<div class="li" ${r[4]?'style="background:#f2f8ff;margin:0 -16px;padding:11px 16px"':''}>
+        <div class="ic">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]}</span></div>
+        <div class="rt">${r[3]}</div></div>`).join('')}
+    </div>
+    <h4>My recent sales</h4>
+    <div class="card" style="padding:6px 16px">
+      ${[['🌬️','Haier 1 Ton Inverter AC','Ahmed Raza · 12-month plan',155000],
+         ['❄️','Dawlance Fridge 14 cu ft','Fatima Bibi · cash',135000],
+         ['📺','TCL 43" LED TV','Imran Sheikh · 6-month plan',85000]]
+        .map(r=>`<div class="li"><div class="ic">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]}</span></div>
+        <div class="rt" style="color:var(--green)">${money(r[3])}</div></div>`).join('')}
+    </div>
+    <div class="card" style="background:var(--greensoft);border-color:#bfe6d5;text-align:center">
+      <b style="font-size:14.5px;color:var(--green)">Bonus on track 🎯</b>
+      <div style="font-size:12.5px;color:var(--mid);margin-top:3px">
+        Hit Rs 12L and your bonus is Rs 25,000</div></div>`,
+
+  () => `<div style="padding-top:14px"></div>
+    <div class="card hero"><div class="rowb"><b style="font-size:14.5px">Today</b>
+      <span class="tag g">CHECKED IN</span></div>
+      <div style="font-size:12.5px;color:var(--mid);margin-top:5px">Checked in
+        <b style="color:var(--ink)">09:52</b> · shift starts 10:00 ·
+        <b style="color:var(--green)">on time</b></div></div>
+    <div class="k2">
+      <div class="kb g"><b>21</b><span>DAYS PRESENT</span></div>
+      <div class="kb a"><b>3</b><span>LATE ARRIVALS</span></div>
+      <div class="kb r"><b>1</b><span>ABSENT</span></div>
+      <div class="kb"><b>2</b><span>LEAVE TAKEN</span></div></div>
+    <h4>Leave balance</h4>
+    <div class="card">
+      <div class="rowb" style="font-size:13.5px"><span>Annual leave</span><b>8 of 14 left</b></div>
+      <div class="bar"><i style="width:57%"></i></div>
+      <div class="rowb" style="font-size:13.5px;margin-top:11px"><span>Sick leave</span><b>6 of 8 left</b></div>
+      <div class="bar g"><i style="width:75%"></i></div>
+      <button class="bt blue" onclick="say('This would send a leave request to the branch manager.')">
+        Request leave</button></div>
+    <h4>Late arrivals &amp; absence</h4>
+    <div class="card" style="padding:6px 16px">
+      ${[['⏰','Tue 12 August','Arrived 10:24 · 24 min late','a','LATE'],
+         ['⏰','Mon 04 August','Arrived 10:18 · 18 min late','a','LATE'],
+         ['⏰','Wed 23 July','Arrived 10:11 · 11 min late','a','LATE'],
+         ['✖️','Fri 01 August','Absent · unapproved','r','ABSENT']]
+        .map(r=>`<div class="li"><div class="ic" style="background:var(--${r[3]==='r'?'redsoft':'ambersoft'})">${r[0]}</div>
+        <div><b>${r[1]}</b><span>${r[2]}</span></div>
+        <div class="rt"><span class="tag ${r[3]}">${r[4]}</span></div></div>`).join('')}
+    </div>
+    <h4>Upcoming holidays</h4>
+    <div class="card" style="padding:6px 16px">
+      ${[['🕌','Eid Milad un Nabi','Fri 4 September'],['🇵🇰','Defence Day','Sat 6 September']]
+        .map(r=>`<div class="li"><div class="ic">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]}</span></div>
+        <div class="rt"><span class="tag b">PAID</span></div></div>`).join('')}
+    </div>`,
+
+  () => `<div class="lift">
+    <div class="k2"><div class="kb"><b>2y 4m</b><span>WITH THE COMPANY</span></div>
+      <div class="kb g"><b>4.6 ★</b><span>CUSTOMER RATING</span></div></div>
+    <h4>Employment</h4>
+    <div class="card" style="padding:6px 16px">
+      ${[['🏬','Kharian Branch','Main Bazaar, opposite Bus Stand'],
+         ['👔','Sales Executive','Reports to Branch Manager'],
+         ['📅','Joined 14 April 2024','Permanent'],
+         ['🕙','10:00 – 21:00','Friday off'],
+         ['📱','0300 123 4502','Branch WhatsApp']]
+        .map(r=>`<div class="li"><div class="ic">${r[0]}</div><div><b>${r[1]}</b>
+        <span>${r[2]}</span></div></div>`).join('')}
+    </div>
+    <h4>This year</h4>
+    <div class="card" style="padding:6px 16px">
+      <div class="li"><div class="ic">🏆</div><div><b>Top seller — June 2026</b><span>14 sales</span></div>
+        <div class="rt"><span class="tag g">AWARD</span></div></div>
+      <div class="li"><div class="ic">💰</div><div><b>Bonuses earned</b><span>3 months hit target</span></div>
+        <div class="rt">Rs 75,000</div></div>
+      <div class="li"><div class="ic">📈</div><div><b>Sales this year</b><span>Jan – Aug 2026</span></div>
+        <div class="rt">Rs 61L</div></div>
+    </div>
+    <div class="demo">Demonstration app. Names, targets and attendance are examples.</div></div>`
+ ]
+};
+
+/* ------------------------------------------------------------------ shell */
+let ROLE = null, TAB = 0;
+function open_(r){
+  ROLE = (r === 'c') ? CUST : EMP;
+  document.getElementById('gate').classList.add('hide');
+  document.getElementById('app').classList.add('on');
+  document.getElementById('hHi').textContent = ROLE.who.hi;
+  document.getElementById('hNm').textContent = ROLE.who.nm;
+  document.getElementById('hSb').textContent = ROLE.who.sb;
+  document.getElementById('hAv').textContent = ROLE.who.av;
+  document.getElementById('nav').innerHTML = ROLE.tabs.map((t,i)=>
+    `<div class="${i===0?'on':''}" onclick="go(${i},this)"><span class="ti">${t[0]}</span>${t[1]}</div>`).join('');
+  go(0, document.getElementById('nav').children[0]);
+  try{ localStorage.setItem('amir_role', r); }catch(e){}
+}
+function go(i, el){
+  TAB = i;
+  document.getElementById('main').innerHTML = ROLE.s[i]();
+  document.getElementById('main').scrollTop = 0;
+  const n = document.getElementById('nav');
+  for (let j=0; j<n.children.length; j++) n.children[j].classList.toggle('on', j===i);
+}
+function back(){
+  document.getElementById('app').classList.remove('on');
+  document.getElementById('gate').classList.remove('hide');
+  try{ localStorage.removeItem('amir_role'); }catch(e){}
+}
+function say(m){ alert('Demo — ' + m); }
+function wa(){ window.open('https://wa.me/923001234502?text=' +
+  encodeURIComponent('Assalam o Alaikum, I am messaging from the Amir Electronics app.'), '_blank'); }
+
+// come back to the same role next time the app is opened
+try{
+  const r = localStorage.getItem('amir_role');
+  if (r) open_(r);
+}catch(e){}
+
+/* portfolio demo: no service worker */
+window.demoReset = () => { try { localStorage.removeItem('amir_role'); } catch (e) {} };
+</script>
+</body></html>

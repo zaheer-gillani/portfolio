@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex">
+<title>DUKAAN — live demo</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- ===================== SIGN IN GATE =====================
+     Covers the app until a session exists. The real gate is in the main
+     process; this is what the shopkeeper sees. -->
+<div id="gate" class="gate">
+  <div class="gatecard">
+    <div class="brand">
+      <img class="mark" src="mark.png" alt="DUKAAN">
+      <div><b>DUKAAN</b><span id="gShop">Shop counter</span></div>
+    </div>
+
+    <!-- first run: the owner types what their supplier sent them -->
+    <div id="gActivate" hidden>
+      <p class="gh">Activate this computer</p>
+      <p class="gp">Type the shop code and password your supplier sent you. You only do this once.</p>
+      <div class="f"><label>Shop code</label><input id="gaCode" placeholder="DKN-XXXX-XXXX" autocomplete="off" class="mono" autofocus></div>
+      <div class="f"><label>Password</label><input id="gaPass" type="password" autocomplete="off"></div>
+      <div id="gaMsg"></div>
+      <button class="btn wide" id="gaGo">Activate</button>
+      <p class="gp" style="margin-top:14px;margin-bottom:0">Needs internet this one time. After that DUKAAN works with no connection at all.</p>
+    </div>
+
+    <!-- everyday sign in -->
+    <div id="gLogin" hidden>
+      <p class="gh">Sign in</p>
+      <div class="f"><label>Password</label><input id="glPass" type="password" autocomplete="current-password"></div>
+      <div id="glMsg"></div>
+      <button class="btn wide" id="glGo">Sign in</button>
+      <p class="gp" style="margin-top:14px">You stay signed in on this computer. You will not be asked again unless you sign out.</p>
+      <button class="linkish" id="glForgot">Forgot password?</button>
+    </div>
+
+    <!-- forgotten password: your supplier issues a new one -->
+    <div id="gForgot" hidden>
+      <p class="gh">Forgot password</p>
+      <p class="gp">Phone your supplier. They will issue a new password for this shop and read it out.</p>
+      <div class="warn-line warn" style="margin-bottom:14px">Your records are safe. A new password does not touch stock, sales or the purchase register.</div>
+      <div class="f"><label>New password from your supplier</label><input id="gfPass" type="password" autocomplete="off"></div>
+      <div id="gfMsg"></div>
+      <button class="btn wide" id="gfGo">Sign in with new password</button>
+      <button class="linkish" id="gfBack">Back</button>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+  <nav class="rail">
+    <div class="drag"></div>
+    <div class="shop"><b id="shopName">—</b><span id="shopAddr"></span></div>
+    <button class="nav on" data-go="dash">Today <span class="kbd">F1</span></button>
+    <button class="nav" data-go="sale">New Sale <span class="kbd">F2</span></button>
+    <button class="nav" data-go="buy">Buy Used Phone <span class="kbd">F3</span></button>
+    <div class="sep"></div>
+    <div class="grp">Stock</div>
+    <button class="nav" data-go="inv">Inventory <span class="kbd">F4</span></button>
+    <button class="nav" data-go="reg">Purchase Register <span class="kbd">F5</span></button>
+    <div class="sep"></div>
+    <div class="grp">Money</div>
+    <button class="nav" data-go="khata">Khata / Udhaar <span class="kbd">F6</span></button>
+    <button class="nav" data-go="exp">Expenses <span class="kbd">F7</span></button>
+    <button class="nav" data-go="leak">Money Leaks <span class="kbd">F8</span></button>
+    <div class="sep"></div>
+    <button class="nav" data-go="backup">Backup</button>
+    <button class="nav" data-go="lic">Subscription</button>
+    <div class="sep"></div>
+    <button class="nav" id="signOut" style="color:var(--ink-3)">Sign out</button>
+  </nav>
+
+  <div class="main">
+    <div class="top">
+      <h2 id="title">Today</h2>
+      <span class="sp"></span>
+      <span class="chip" id="platChip">—</span>
+      <span class="chip" id="licChip" hidden></span>
+      <span class="chip warn" id="backupChip"><span class="led"></span>Backup — phase 3</span>
+    </div>
+    <div class="body">
+
+      <!-- ================= TODAY ================= -->
+      <section id="p-dash">
+        <div class="grid4" style="margin-bottom:20px">
+          <div class="tile"><div class="lbl">Sales today</div><div class="val" id="dSales">—</div><div class="sub" id="dCount"></div></div>
+          <div class="tile"><div class="lbl">Profit today</div><div class="val good" id="dProfit">—</div><div class="sub" id="dMargin"></div></div>
+          <div class="tile"><div class="lbl">Cash in drawer</div><div class="val" id="dCash">—</div><div class="sub" id="dExp"></div></div>
+          <div class="tile"><div class="lbl">Stock value</div><div class="val" id="dStock">—</div><div class="sub" id="dAging"></div></div>
+        </div>
+        <p class="sect">Recent sales</p>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Invoice</th><th>Time</th><th>Customer</th><th>Paid by</th><th class="num">Total</th><th class="num">Profit</th></tr></thead>
+            <tbody id="recentRows"><tr><td colspan="6" class="empty">No sales yet — make one on the New Sale screen.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= NEW SALE ================= -->
+      <section id="p-sale" hidden>
+        <div class="split">
+          <div>
+            <p class="sect">Scan IMEI or type SKU</p>
+            <input class="scan" id="scanBox" placeholder="356291447128390   or   GLS-SAM-A15" autocomplete="off" spellcheck="false">
+            <p class="hint" style="margin:6px 0 16px">Scanner types it for you. Press Enter to add to the bill.</p>
+
+            <div class="tblwrap" style="margin-bottom:16px">
+              <table>
+                <thead><tr><th>Item</th><th>IMEI / SKU</th><th class="num">Qty</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Profit</th><th></th></tr></thead>
+                <tbody id="billRows"><tr><td colspan="7" class="empty">Bill is empty.</td></tr></tbody>
+              </table>
+            </div>
+
+            <p class="sect">Customer <span style="text-transform:none;letter-spacing:0;font-family:var(--sans)">— optional</span></p>
+            <div class="row2">
+              <div class="field"><label>Name</label><input id="cName" autocomplete="off"></div>
+              <div class="field"><label>Mobile</label><input id="cPhone" autocomplete="off"></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="sect">Bill</p>
+            <div class="tile" style="margin-bottom:16px">
+              <table>
+                <tbody>
+                  <tr><td style="padding-left:0">Subtotal</td><td class="num" style="padding-right:0" id="bSub">0</td></tr>
+                  <tr><td style="padding-left:0">Discount</td>
+                      <td class="num" style="padding-right:0">
+                        <input id="bDisc" class="num" value="0" style="width:90px;border:1px solid var(--line-2);border-radius:4px;padding:3px 6px;font-family:var(--mono)"></td></tr>
+                  <tr><td style="padding-left:0"><b>Total</b></td><td class="num" style="padding-right:0"><b id="bTotal" style="font-size:19px;font-family:var(--mono)">0</b></td></tr>
+                  <tr><td style="padding-left:0" class="muted">Your profit</td><td class="num pos" style="padding-right:0" id="bProfit">0</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="sect">Payment</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px" id="payBtns">
+              <button class="btn sm on"    data-pay="cash">Cash</button>
+              <button class="btn sm ghost" data-pay="jazzcash">JazzCash</button>
+              <button class="btn sm ghost" data-pay="easypaisa">Easypaisa</button>
+              <button class="btn sm ghost" data-pay="udhaar">Udhaar</button>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="btnComplete" disabled>Complete sale <span style="opacity:.6;font-family:var(--mono);font-size:11px">F12</span></button>
+              <button class="btn ghost" id="btnClear">Clear</button>
+            </div>
+            <p class="hint" style="margin-top:12px">Udhaar posts to the customer’s khata instead of the drawer.</p>
+
+            <div id="lastSale" class="tile" hidden style="margin-top:18px;border-color:var(--good)">
+              <div class="lbl" style="margin-bottom:9px">Last sale · <b id="lsNo" class="mono"></b></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn sm ghost" id="lsPrint">Print receipt</button>
+                <button class="btn sm" id="lsWa">Send on WhatsApp</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= INVENTORY ================= -->
+      <section id="p-inv" hidden>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+          <button class="btn sm on" id="tabH">Handsets</button>
+          <button class="btn sm ghost" id="tabA">Accessories</button>
+          <span style="flex:1"></span>
+          <button class="btn sm" id="btnAdd">+ Add stock</button>
+        </div>
+
+        <div id="invH">
+          <div class="tblwrap">
+            <table>
+              <thead><tr><th>IMEI</th><th>Model</th><th>Condition</th><th class="num">Cost</th><th class="num">Asking</th><th class="num">Margin</th><th class="num">Held</th></tr></thead>
+              <tbody id="hRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="invA" hidden>
+          <div class="tblwrap">
+            <table>
+              <thead><tr><th>SKU</th><th>Name</th><th>Category</th><th class="num">Qty</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Margin</th></tr></thead>
+              <tbody id="aRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BUY USED PHONE ================= -->
+      <section id="p-buy" hidden>
+        <div class="split">
+          <div>
+            <p class="sect">Seller — required by law</p>
+            <div class="row2">
+              <div class="field"><label>Full name *</label><input id="sName" autocomplete="off"></div>
+              <div class="field"><label>Father’s name</label><input id="sFather" autocomplete="off"></div>
+            </div>
+            <div class="field"><label>CNIC *</label><input id="sCnic" placeholder="35202-4471928-6" autocomplete="off" maxlength="15">
+              <span class="hint">Number only — the card image is never stored. Encrypted on disk.</span></div>
+            <div class="field"><label>Address *</label><input id="sAddr" autocomplete="off"></div>
+            <div class="row2">
+              <div class="field"><label>Mobile number</label><input id="sPhone" autocomplete="off"></div>
+              <div class="field"><label>Price you are paying *</label><input id="sPrice" autocomplete="off"></div>
+            </div>
+
+            <p class="sect" style="margin-top:6px">Signature</p>
+            <canvas id="sigPad" class="sigpad" width="900" height="220"></canvas>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:7px">
+              <button class="btn ghost sm" id="sigClear">Clear signature</button>
+              <span class="hint" id="sigHint">Sign with the mouse or trackpad.</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="sect">Device</p>
+            <div class="field"><label>IMEI * — 15 digits</label><input id="dImei" placeholder="359112447902118" autocomplete="off" maxlength="19">
+              <span class="hint">Dial *#06# on the handset, or scan the box.</span></div>
+            <div class="row2">
+              <div class="field"><label>Model *</label><input id="dModel" placeholder="iPhone 11" autocomplete="off"></div>
+              <div class="field"><label>Storage</label><input id="dStorage" placeholder="64GB" autocomplete="off"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label>Condition</label>
+                <select id="dCond"><option value="used_good">Used — good</option>
+                  <option value="used_fair">Used — fair</option><option value="faulty">Faulty</option></select></div>
+              <div class="field"><label>Asking price</label><input id="dAsk" placeholder="78000" autocomplete="off"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label>PTA / DIRBS</label>
+                <select id="dPta"><option value="unknown">Not checked</option>
+                  <option value="compliant">Compliant</option><option value="not_compliant">Not compliant</option></select></div>
+              <div class="field"><label>CPLC check (1102)</label>
+                <select id="dCplc"><option value="0">Not done</option><option value="1">Done — not stolen</option></select></div>
+            </div>
+
+            <div id="buyWarn" style="display:flex;flex-direction:column;gap:7px;margin:2px 0 16px"></div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="buySave">Save &amp; add to stock</button>
+              <button class="btn ghost" id="buyClear">Clear form</button>
+            </div>
+            <p class="hint" style="margin-top:10px" id="buyNo"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PURCHASE REGISTER ================= -->
+      <section id="p-reg" hidden>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+          <input id="regQ" placeholder="Search CNIC, IMEI, name or phone…"
+                 style="flex:1;min-width:240px;border:1px solid var(--line-2);border-radius:6px;padding:9px 12px;font-family:var(--mono);font-size:12.5px">
+          <label style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink-2)">
+            <input type="checkbox" id="regShow"> Show full CNIC
+          </label>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Record</th><th>Date</th><th>Seller</th><th>CNIC</th><th>IMEI</th><th>Device</th><th class="num">Paid</th><th>Checks</th><th class="actions">Actions</th></tr></thead>
+            <tbody id="regRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= KHATA ================= -->
+      <section id="p-khata" hidden>
+        <div class="grid2" style="grid-template-columns:1fr 1fr;margin-bottom:20px">
+          <div class="tile"><div class="lbl">They owe you</div><div class="val crit" id="kRecv">—</div><div class="sub" id="kRecvSub"></div></div>
+          <div class="tile"><div class="lbl">You owe dealers</div><div class="val warn" id="kPay">—</div><div class="sub" id="kPaySub"></div></div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+          <button class="btn sm on" id="kTabC">Customers</button>
+          <button class="btn sm ghost" id="kTabD">Dealers</button>
+          <span style="flex:1"></span>
+          <button class="btn sm" id="kAdd">+ New entry</button>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Name</th><th>Mobile</th><th class="num">Balance</th><th class="num">Oldest unpaid</th><th>Last activity</th><th class="actions">Actions</th></tr></thead>
+            <tbody id="kRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= EXPENSES ================= -->
+      <section id="p-exp" hidden>
+        <div class="grid2" style="grid-template-columns:1fr 1fr;margin-bottom:20px">
+          <div class="tile"><div class="lbl">Spent today</div><div class="val" id="eToday">—</div></div>
+          <div class="tile"><div class="lbl">Spent this month</div><div class="val" id="eMonth">—</div></div>
+        </div>
+        <div class="split" style="grid-template-columns:1fr 1.3fr">
+          <div>
+            <p class="sect">Record an expense</p>
+            <div class="field"><label>Category</label>
+              <input id="eCat" list="eCats" placeholder="Generator fuel" autocomplete="off">
+              <datalist id="eCats"></datalist></div>
+            <div class="field"><label>Amount</label><input id="eAmt" placeholder="2400" autocomplete="off"></div>
+            <div class="field"><label>Note</label><input id="eNote" placeholder="Petrol 5L" autocomplete="off"></div>
+            <button class="btn" id="eSave">Add expense</button>
+          </div>
+          <div>
+            <p class="sect">Recent</p>
+            <div class="tblwrap">
+              <table>
+                <thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="num">Amount</th></tr></thead>
+                <tbody id="eRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MONEY LEAKS ================= -->
+      <section id="p-leak" hidden>
+        <div class="grid3" style="margin-bottom:8px">
+          <div class="tile"><div class="lbl">Estimated loss, ageing stock</div><div class="val crit" id="lLoss">—</div><div class="sub" id="lRate"></div></div>
+          <div class="tile"><div class="lbl">Capital stuck in old stock</div><div class="val warn" id="lCapital">—</div><div class="sub" id="lCount"></div></div>
+          <div class="tile"><div class="lbl">Average days to sell</div><div class="val" id="lDays">—</div><div class="sub">across handsets sold</div></div>
+        </div>
+        <p class="hint" style="margin:0 0 18px">Depreciation is an estimate from a fixed monthly rate, not a market valuation. Treat it as a signal about what to clear, not an exact figure.</p>
+        <div id="lCards" style="display:flex;flex-direction:column;gap:10px"></div>
+      </section>
+
+      <!-- ================= SUBSCRIPTION ================= -->
+      <section id="p-lic" hidden>
+        <div class="split" style="grid-template-columns:1fr 1fr">
+          <div>
+            <p class="sect">Status</p>
+            <div class="tile" style="margin-bottom:14px">
+              <div class="lbl">Subscription</div>
+              <div class="val" id="licStatus" style="font-size:19px">—</div>
+              <div class="sub" id="licSub"></div>
+            </div>
+            <div id="licNote"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+              <button class="btn" id="licCheck">Check now</button>
+              <button class="btn ghost" id="licPaste">Enter licence code…</button>
+            </div>
+          </div>
+          <div>
+            <p class="sect">This computer</p>
+            <div class="field"><label>Device ID — quote this when renewing</label>
+              <div class="mono" id="licDevice" style="border:1px solid var(--line-2);border-radius:6px;padding:9px 11px;font-size:12px;word-break:break-all;-webkit-user-select:text;user-select:text"></div></div>
+            <div class="field"><label>Plan</label><div class="mono" id="licPlan" style="padding:4px 0"></div></div>
+            <div class="warn-line ok">If the subscription lapses the app becomes read-only. You keep full access to view, search, print and back up everything — including the purchase register.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BACKUP ================= -->
+      <section id="p-backup" hidden>
+        <div class="split" style="grid-template-columns:1fr 1fr">
+          <div>
+            <p class="sect">Status</p>
+            <div class="tile" style="margin-bottom:16px">
+              <div class="lbl">Last backup</div>
+              <div class="val" id="bLast" style="font-size:17px">—</div>
+              <div class="sub" id="bCount"></div>
+            </div>
+            <div class="field"><label>Backup folder</label>
+              <div class="inp mono" id="bDir" style="border:1px solid var(--line-2);border-radius:6px;padding:8px 10px;font-size:11.5px;word-break:break-all"></div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+              <button class="btn" id="bRun">Back up now</button>
+              <button class="btn ghost" id="bFolder">Change folder…</button>
+              <button class="btn ghost" id="bVerify">Verify latest</button>
+            </div>
+            <div id="bResult" style="margin-top:14px"></div>
+          </div>
+          <div>
+            <p class="sect">Recovery sheet</p>
+            <div class="warn-line crit" style="margin-bottom:12px">
+              Without this code, a backup restored on a different computer cannot be opened. Print it and keep it in the shop.
+            </div>
+            <div class="tile">
+              <div class="lbl">Shop recovery code</div>
+              <div id="bCode" class="mono" style="font-size:14px;line-height:2;letter-spacing:.06em;word-break:break-all;-webkit-user-select:text;user-select:text"></div>
+              <div class="sub" id="bWrapped"></div>
+            </div>
+            <p class="hint" style="margin-top:12px">Google Drive upload is not connected yet — it needs a Google client ID. Backups are encrypted and written to the folder above.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- khata entry modal -->
+<div class="modal" id="kModal" hidden>
+  <div class="box" style="max-width:460px">
+    <h3 id="kmTitle">New khata entry</h3>
+    <div class="field" id="kmNameWrap"><label>Name</label>
+      <input id="kmName" list="kmNames" autocomplete="off" placeholder="Bilal Ahmed">
+      <datalist id="kmNames"></datalist></div>
+    <div class="row2">
+      <div class="field"><label>Mobile</label><input id="kmPhone" autocomplete="off" placeholder="0333 7719204"></div>
+      <div class="field"><label>Type</label>
+        <select id="kmKind"><option value="customer">Customer — owes you</option>
+          <option value="dealer">Dealer — you owe them</option></select></div>
+    </div>
+    <div class="field"><label>Entry</label>
+      <select id="kmDir"><option value="debit">Took on credit (balance goes up)</option>
+        <option value="credit">Payment received (balance goes down)</option></select></div>
+    <div class="row2">
+      <div class="field"><label>Amount</label><input id="kmAmt" autocomplete="off" placeholder="5000"></div>
+      <div class="field"><label>Note</label><input id="kmNote" autocomplete="off" placeholder="Galaxy A15"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn ghost" id="kmCancel">Cancel</button>
+      <button class="btn" id="kmSave">Save entry</button>
+    </div>
+  </div>
+</div>
+
+<!-- khata detail modal -->
+<div class="modal" id="kDetail" hidden>
+  <div class="box" style="max-width:560px">
+    <h3 id="kdName">—</h3>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+      <span class="chip" id="kdBalance"></span>
+      <span class="chip" id="kdAge"></span>
+      <span style="flex:1"></span>
+      <button class="btn sm" id="kdRemind">Remind on WhatsApp</button>
+    </div>
+    <div class="tblwrap" style="max-height:300px;overflow-y:auto">
+      <table>
+        <thead><tr><th>Date</th><th>Note</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead>
+        <tbody id="kdRows"></tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+      <button class="btn ghost" id="kdClose">Close</button>
+      <button class="btn" id="kdPay">Record payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- print preview -->
+<div class="modal" id="printModal" hidden>
+  <div class="box" style="max-width:440px">
+    <h3 id="pmTitle">Receipt</h3>
+    <div style="display:flex;gap:6px;margin-bottom:14px">
+      <button class="btn sm on" id="tabPrint">Print</button>
+      <button class="btn sm ghost" id="tabWa">WhatsApp</button>
+    </div>
+
+    <div id="panePrint">
+      <div style="display:flex;gap:6px;margin-bottom:12px">
+        <button class="btn sm on" id="mm58">58mm</button>
+        <button class="btn sm ghost" id="mm80">80mm</button>
+      </div>
+      <pre id="printOut" style="font-family:var(--mono);font-size:11px;line-height:1.55;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:14px;overflow-x:auto;white-space:pre"></pre>
+      <p class="hint" style="margin-top:10px">Printer transport is not wired yet. “Save raw” writes the ESC/POS bytes so you can test against a real printer.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button class="btn ghost" id="printClose">Close</button>
+        <button class="btn" id="printSave">Save raw…</button>
+      </div>
+    </div>
+
+    <div id="paneWa" hidden>
+      <div id="waTo" class="chip" style="margin-bottom:10px"></div>
+      <pre id="waOut" style="font-family:var(--sans);font-size:12.5px;line-height:1.6;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:14px;overflow-x:auto;white-space:pre-wrap;max-height:320px"></pre>
+      <p class="hint" style="margin-top:10px">Opens WhatsApp with this message ready. You still press send — WhatsApp does not allow an app to send for you.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button class="btn ghost" id="waClose">Close</button>
+        <button class="btn" id="waSend">Open WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- add stock modal -->
+<div class="modal" id="addModal" hidden>
+  <div class="box">
+    <h3 id="addTitle">Add handset</h3>
+    <div id="formH">
+      <div class="field"><label>IMEI — 15 digits</label><input id="fImei" placeholder="359112447902118"><span class="hint">Dial *#06# on the handset, or scan the box.</span></div>
+      <div class="row2">
+        <div class="field"><label>Model</label><input id="fModel" placeholder="Samsung Galaxy A15"></div>
+        <div class="field"><label>Storage</label><input id="fStorage" placeholder="128GB"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Condition</label>
+          <select id="fCond"><option value="new">New</option><option value="used_good">Used — good</option>
+            <option value="used_fair">Used — fair</option><option value="faulty">Faulty</option></select></div>
+        <div class="field"><label>Source</label>
+          <select id="fSource"><option value="dealer">Dealer</option><option value="customer_used">Bought from customer</option>
+            <option value="trade_in">Trade-in</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Cost — what you paid</label><input id="fCost" placeholder="45500"></div>
+        <div class="field"><label>Asking price</label><input id="fAsk" placeholder="52000"></div>
+      </div>
+    </div>
+    <div id="formA" hidden>
+      <div class="row2">
+        <div class="field"><label>SKU</label><input id="gSku" placeholder="GLS-SAM-A15"></div>
+        <div class="field"><label>Category</label><input id="gCat" placeholder="Glass"></div>
+      </div>
+      <div class="field"><label>Name</label><input id="gName" placeholder="Tempered glass — Galaxy A15"></div>
+      <div class="row2">
+        <div class="field"><label>Quantity</label><input id="gQty" placeholder="24"></div>
+        <div class="field"><label>Cost each</label><input id="gCost" placeholder="140"></div>
+      </div>
+      <div class="field"><label>Selling price each</label><input id="gPrice" placeholder="300"></div>
+      <p class="hint">Existing SKU? Quantity is added to what’s already in stock.</p>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn ghost" id="addCancel">Cancel</button>
+      <button class="btn" id="addSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="demo-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
